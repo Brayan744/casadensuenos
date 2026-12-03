@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=7">
-  <link rel="stylesheet" href="/css/admin.css?v=7">
+  <link rel="stylesheet" href="/css/base.css?v=8">
+  <link rel="stylesheet" href="/css/admin.css?v=8">
 </head>
 <body class="admin">
 
@@ -131,8 +131,10 @@
           <div class="pos-left">
             <div class="card toolbar">
               <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="posQ" type="search" placeholder="Busca el producto vendido por nombre o código…"></div>
-              <select class="select" id="posCat"><option value="">Todas</option></select>
-              <button class="btn" id="posCustom"><span data-icon="plus"></span>Ítem libre</button>
+            </div>
+            <div class="cat-panel">
+              <span class="cat-panel-title"><span data-icon="tag"></span>Categorías</span>
+              <div class="cat-pills" id="posCats"></div>
             </div>
             <div class="pos-grid" id="posGrid"></div>
           </div>
@@ -256,22 +258,6 @@
     </div>
   </div>
 
-  <!-- Modal ítem libre -->
-  <div class="modal-backdrop" id="customModal">
-    <form class="modal" id="customForm" style="width:min(100%,440px)">
-      <div class="modal-head"><h3>Ítem libre</h3><button type="button" class="btn btn-icon btn-ghost" data-close><span data-icon="x"></span></button></div>
-      <div class="modal-body">
-        <p class="muted small" style="margin-top:0">Para vender algo que no está en el inventario (no descuenta stock).</p>
-        <div class="field"><label class="label" for="cuName">Descripción</label><input class="input" id="cuName" required placeholder="Ej: Cojín decorativo"></div>
-        <div class="row2">
-          <div class="field"><label class="label" for="cuPrice">Precio unitario</label><input class="input money" id="cuPrice" inputmode="numeric" required placeholder="$0"></div>
-          <div class="field"><label class="label" for="cuQty">Cantidad</label><input class="input" id="cuQty" type="number" min="1" value="1"></div>
-        </div>
-      </div>
-      <div class="modal-foot"><button type="button" class="btn" data-close>Cancelar</button><button class="btn btn-gold" type="submit">Agregar</button></div>
-    </form>
-  </div>
-
-  <script type="module" src="/js/admin.js?v=7"></script>
+  <script type="module" src="/js/admin.js?v=8"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=7';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=8';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -72,7 +72,7 @@ async function loadProducts() {
   const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const opts = cats.map(c => `<option>${esc(c)}</option>`).join('');
   renderCatPills(cats);
-  $('#posCat').innerHTML = '<option value="">Todas</option>' + opts;
+  renderPosCats(cats);
   $('#catList').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
 }
 
@@ -136,6 +136,19 @@ function renderCatPills(cats = [...new Set(products.map(p => p.category).filter(
   $('#invCats').innerHTML = [`<button class="cat-pill ${!invCat ? 'active' : ''}" data-cat=""><span>Todas</span><b>${products.length}</b></button>`]
     .concat(cats.map(c => `<button class="cat-pill ${invCat === c ? 'active' : ''}" data-cat="${esc(c)}"><span>${esc(c)}</span><b>${count(c)}</b></button>`)).join('');
 }
+let posCat = '';
+function renderPosCats(cats) {
+  const count = c => products.filter(p => p.category === c).length;
+  if (posCat && !cats.includes(posCat)) posCat = '';
+  $('#posCats').innerHTML = [`<button class="cat-pill ${!posCat ? 'active' : ''}" data-cat=""><span>Todas</span><b>${products.length}</b></button>`]
+    .concat(cats.map(c => `<button class="cat-pill ${posCat === c ? 'active' : ''}" data-cat="${esc(c)}"><span>${esc(c)}</span><b>${count(c)}</b></button>`)).join('');
+}
+$('#posCats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  posCat = b.dataset.cat;
+  $$('#posCats .cat-pill').forEach(x => x.classList.toggle('active', x === b));
+  renderPos();
+});
 $('#invCats').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
   invCat = b.dataset.cat;
@@ -394,7 +407,7 @@ $('#pfDelete').addEventListener('click', async () => {
 function renderPos() {
   if (!$('#saleDay').value) $('#saleDay').value = today();
   const q = $('#posQ').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-  const cat = $('#posCat').value;
+  const cat = posCat;
   const list = products.filter(p => {
     const hay = `${p.name} ${p.sku} ${p.category}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     return (!q || q.split(/\s+/).every(w => hay.includes(w))) && (!cat || p.category === cat);
@@ -407,11 +420,10 @@ function renderPos() {
       ${inCart ? `<span class="badge badge-gold incart">${inCart} en venta</span>` : ''}
       <span class="b"><span class="t">${esc(p.name)}</span><span class="p">${priced(p).length > 1 ? `<small class="muted" style="font-weight:500">Desde</small> ${money(Math.min(...priced(p).map(v => v.price)))}` : p.price ? money(p.price) : '<span class="muted">Sin precio</span>'}</span><span class="st">${p.stock > 0 ? `${p.stock} disponibles` : 'Sin stock'}</span></span>
     </button>`;
-  }).join('') : `<div class="card empty" style="grid-column:1/-1">${icon('search')}<h4>Sin resultados</h4><p>Usa “Ítem libre” para vender algo fuera del inventario.</p></div>`;
+  }).join('') : `<div class="card empty" style="grid-column:1/-1">${icon('search')}<h4>Sin resultados</h4><p>Prueba con otra palabra o elige otra categoría.</p></div>`;
   renderCart();
 }
 $('#posQ').addEventListener('input', debounce(renderPos, 180));
-$('#posCat').addEventListener('change', renderPos);
 $('#posGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]'); if (!b) return;
   const p = products.find(x => x.id === Number(b.dataset.add));
@@ -476,12 +488,6 @@ $('#cartItems').addEventListener('change', e => {
 $('#cartItems').addEventListener('input', e => { if (e.target.matches('[data-unit]')) { const v = parseMoney(e.target.value); e.target.value = v ? money(v) : ''; } });
 $('#saleDiscount').addEventListener('input', () => renderCart());
 $('#cartClear').addEventListener('click', () => { cart.clear(); renderPos(); });
-$('#posCustom').addEventListener('click', () => { $('#customForm').reset(); openModal($('#customModal')); setTimeout(() => $('#cuName').focus(), 80); });
-$('#customForm').addEventListener('submit', e => {
-  e.preventDefault();
-  cart.set('c' + Date.now(), { product_id: null, name: $('#cuName').value.trim(), image: '', unit_price: parseMoney($('#cuPrice').value), quantity: Math.max(1, Number($('#cuQty').value) || 1) });
-  closeModal($('#customModal')); renderPos();
-});
 $('#saleSave').addEventListener('click', async () => {
   const items = [...cart.values()];
   if (!items.length) return;
