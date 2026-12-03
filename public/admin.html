@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=5">
-  <link rel="stylesheet" href="/css/admin.css?v=5">
+  <link rel="stylesheet" href="/css/base.css?v=7">
+  <link rel="stylesheet" href="/css/admin.css?v=7">
 </head>
 <body class="admin">
 
@@ -99,29 +99,24 @@
         </header>
         <div class="inv-stats" id="invStats"></div>
         <div class="card toolbar">
-          <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="invQ" type="search" placeholder="Buscar por nombre, código, categoría o descripción…"></div>
-          <select class="select" id="invCat"><option value="">Todas las categorías</option></select>
+          <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="invQ" type="search" placeholder="Buscar por nombre, código, medida o descripción…"></div>
           <select class="select" id="invStatus">
             <option value="">Todo el stock</option>
             <option value="ok">Con stock</option>
             <option value="low">Stock bajo</option>
             <option value="out">Agotados</option>
             <option value="noprice">Sin precio</option>
+            <option value="noimg">Sin foto</option>
             <option value="hidden">Ocultos en tienda</option>
           </select>
-          <div class="price-range"><input class="input" id="invMin" inputmode="numeric" placeholder="Precio mín."><input class="input" id="invMax" inputmode="numeric" placeholder="Precio máx."></div>
-          <select class="select" id="invSort">
-            <option value="new">Más recientes</option>
-            <option value="name">Nombre A–Z</option>
-            <option value="price_asc">Precio ↑</option>
-            <option value="price_desc">Precio ↓</option>
-            <option value="stock_asc">Stock ↑</option>
-            <option value="stock_desc">Stock ↓</option>
-          </select>
           <div class="seg" id="invView">
-            <button class="active" data-v="table" title="Tabla"><span data-icon="list"></span></button>
-            <button data-v="cards" title="Tarjetas"><span data-icon="image"></span></button>
+            <button class="active" data-v="cards" title="Tarjetas"><span data-icon="image"></span></button>
+            <button data-v="table" title="Tabla"><span data-icon="list"></span></button>
           </div>
+        </div>
+        <div class="cat-panel">
+          <span class="cat-panel-title"><span data-icon="tag"></span>Categorías</span>
+          <div class="cat-pills" id="invCats"></div>
         </div>
         <p class="muted small" id="invCount"></p>
         <div id="invList"></div>
@@ -277,6 +272,6 @@
     </form>
   </div>
 
-  <script type="module" src="/js/admin.js?v=5"></script>
+  <script type="module" src="/js/admin.js?v=7"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=5';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=7';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -54,7 +54,7 @@ async function call(url, opts) {
 // ───────────────── Navegación ─────────────────
 const VIEWS = ['resumen', 'inventario', 'venta', 'ventas'];
 function route() {
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'resumen';
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'venta';
   VIEWS.forEach(x => $(`#view-${x}`).classList.toggle('hidden', x !== v));
   $$('[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
   window.scrollTo({ top: 0 });
@@ -71,7 +71,7 @@ async function loadProducts() {
   products = await call('/api/admin/products');
   const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   const opts = cats.map(c => `<option>${esc(c)}</option>`).join('');
-  $('#invCat').innerHTML = '<option value="">Todas las categorías</option>' + opts;
+  renderCatPills(cats);
   $('#posCat').innerHTML = '<option value="">Todas</option>' + opts;
   $('#catList').innerHTML = cats.map(c => `<option value="${esc(c)}">`).join('');
 }
@@ -127,29 +127,38 @@ async function loadStats() {
 }
 
 // ───────────────── Inventario ─────────────────
-let invView = 'table';
+let invView = 'cards';
+let invCat = '';
+const hasImg = p => p.image && !p.image.endsWith('placeholder.svg');
+function renderCatPills(cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'))) {
+  const count = c => products.filter(p => p.category === c).length;
+  if (invCat && !cats.includes(invCat)) invCat = '';
+  $('#invCats').innerHTML = [`<button class="cat-pill ${!invCat ? 'active' : ''}" data-cat=""><span>Todas</span><b>${products.length}</b></button>`]
+    .concat(cats.map(c => `<button class="cat-pill ${invCat === c ? 'active' : ''}" data-cat="${esc(c)}"><span>${esc(c)}</span><b>${count(c)}</b></button>`)).join('');
+}
+$('#invCats').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  invCat = b.dataset.cat;
+  $$('#invCats .cat-pill').forEach(x => x.classList.toggle('active', x === b));
+  renderInventory();
+});
 function filteredProducts() {
   const q = $('#invQ').value.trim().toLowerCase();
-  const cat = $('#invCat').value, st = $('#invStatus').value;
-  const min = $('#invMin').value ? parseMoney($('#invMin').value) : null;
-  const max = $('#invMax').value ? parseMoney($('#invMax').value) : null;
+  const cat = invCat, st = $('#invStatus').value;
   const words = q.split(/\s+/).filter(Boolean);
   let list = products.filter(p => {
     const hay = `${p.name} ${p.sku} ${p.category} ${p.description} ${p.sizes} ${(p.variants || []).map(v => v.label).join(' ')}`.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     if (words.length && !words.every(w => hay.includes(w.normalize('NFD').replace(/[̀-ͯ]/g, '')))) return false;
     if (cat && p.category !== cat) return false;
-    if (min !== null && p.price < min) return false;
-    if (max !== null && p.price > max) return false;
     if (st === 'ok' && p.stock <= p.min_stock) return false;
     if (st === 'low' && !(p.stock <= p.min_stock && p.stock > 0)) return false;
     if (st === 'out' && p.stock > 0) return false;
     if (st === 'noprice' && p.price > 0) return false;
     if (st === 'hidden' && p.active) return false;
+    if (st === 'noimg' && hasImg(p)) return false;
     return true;
   });
-  const s = $('#invSort').value;
-  const cmp = { new: (a, b) => b.id - a.id, name: (a, b) => a.name.localeCompare(b.name, 'es'), price_asc: (a, b) => a.price - b.price, price_desc: (a, b) => b.price - a.price, stock_asc: (a, b) => a.stock - b.stock, stock_desc: (a, b) => b.stock - a.stock }[s];
-  return list.sort(cmp);
+  return list.sort((a, b) => b.id - a.id);
 }
 function stockBadge(p) {
   if (p.stock <= 0) return '<span class="badge badge-red">Agotado</span>';
@@ -162,13 +171,15 @@ function renderInvStats() {
   const low = products.filter(p => p.stock > 0 && p.stock <= p.min_stock).length;
   const out = products.filter(p => p.stock <= 0).length;
   const np = products.filter(p => !p.price).length;
+  const ni = products.filter(p => !hasImg(p)).length;
   $('#invStats').innerHTML = `
     <div class="inv-stat" data-st=""><strong>${products.length}</strong><span>productos</span></div>
     <div class="inv-stat" data-st=""><strong>${num(units)}</strong><span>unidades</span></div>
     <div class="inv-stat" data-st=""><strong>${money(value)}</strong><span>valor a precio de venta</span></div>
     <div class="inv-stat" data-st="low"><strong style="color:var(--amber)">${low}</strong><span>stock bajo</span></div>
     <div class="inv-stat" data-st="out"><strong style="color:var(--red)">${out}</strong><span>agotados</span></div>
-    <div class="inv-stat" data-st="noprice"><strong style="color:var(--gold-700)">${np}</strong><span>sin precio</span></div>`;
+    <div class="inv-stat" data-st="noprice"><strong style="color:var(--gold-700)">${np}</strong><span>sin precio</span></div>
+    <div class="inv-stat" data-st="noimg"><strong style="color:var(--blue)">${ni}</strong><span>sin foto</span></div>`;
 }
 $('#invStats').addEventListener('click', e => { const s = e.target.closest('[data-st]'); if (!s) return; $('#invStatus').value = s.dataset.st; renderInventory(); });
 
@@ -212,8 +223,8 @@ function priceCell(p, wide = false) {
 }
 const stepper = p => `<div class="stepper"><button data-step="-1" data-id="${p.id}" aria-label="Restar">${icon('minus')}</button><input type="number" value="${p.stock}" data-stock="${p.id}" aria-label="Stock"><button data-step="1" data-id="${p.id}" aria-label="Sumar">${icon('plus')}</button></div>`;
 
-['#invQ', '#invMin', '#invMax'].forEach(s => $(s).addEventListener('input', debounce(renderInventory, 200)));
-['#invCat', '#invStatus', '#invSort'].forEach(s => $(s).addEventListener('change', renderInventory));
+$('#invQ').addEventListener('input', debounce(renderInventory, 200));
+$('#invStatus').addEventListener('change', renderInventory);
 $('#invView').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; invView = b.dataset.v; $$('#invView button').forEach(x => x.classList.toggle('active', x === b)); renderInventory(); });
 
 function replaceProduct(p) { const i = products.findIndex(x => x.id === p.id); if (i >= 0) products[i] = p; else products.unshift(p); }
