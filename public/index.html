@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=5">
-  <link rel="stylesheet" href="/css/store.css?v=5">
+  <link rel="stylesheet" href="/css/base.css?v=6">
+  <link rel="stylesheet" href="/css/store.css?v=6">
 </head>
 <body>
   <div class="announce">
@@ -75,8 +75,10 @@
     </section>
 
     <section class="cats-bar" aria-label="Categorías">
-      <div class="wrap">
+      <div class="wrap cats-wrap" id="catsWrap">
+        <button class="cats-arrow prev" id="catsPrev" aria-label="Ver categorías anteriores"><span data-icon="arrowRight"></span></button>
         <div class="cats" id="cats"></div>
+        <button class="cats-arrow next" id="catsNext" aria-label="Ver más categorías"><span data-icon="arrowRight"></span></button>
       </div>
     </section>
 
@@ -190,6 +192,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/store.js?v=5"></script>
+  <script type="module" src="/js/store.js?v=6"></script>
 </body>
 </html>

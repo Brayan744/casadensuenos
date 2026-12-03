@@ -216,3 +216,35 @@
   .top-actions .btn-wa { height: 42px; width: 46px; padding: 0; }
   .hero-loc { margin-top: 20px; }
 }
+
+/* Categorías deslizables con flechas */
+.cats-wrap { position: relative; }
+.cats { scroll-behavior: smooth; padding-inline: 2px; }
+.cats.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.cats.dragging .chip { pointer-events: none; }
+.cats-wrap::before, .cats-wrap::after { content: ''; position: absolute; top: 0; bottom: 0; width: 70px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .2s; }
+.cats-wrap::before { left: 0; background: linear-gradient(90deg, var(--cream) 30%, rgba(253,250,244,0)); }
+.cats-wrap::after { right: 0; background: linear-gradient(270deg, var(--cream) 30%, rgba(253,250,244,0)); }
+.cats-wrap.can-left::before, .cats-wrap.can-right::after { opacity: 1; }
+.cats-arrow { position: absolute; top: 50%; z-index: 3; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; border: 1px solid var(--gold-300); background: #fff; color: var(--gold-700); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s var(--ease), background .2s; }
+.cats-arrow:hover { background: var(--gold-50); transform: scale(1.06); }
+.cats-arrow.prev { left: -6px; }
+.cats-arrow.prev [data-icon] { transform: rotate(180deg); }
+.cats-arrow.next { right: -6px; }
+.cats-wrap.can-left .cats-arrow.prev, .cats-wrap.can-right .cats-arrow.next { opacity: 1; pointer-events: auto; }
+.cats-arrow.next { animation: nudge 1.6s ease-in-out 1s 2; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+@media (max-width: 640px) {
+  .cats-wrap::before, .cats-wrap::after { width: 44px; }
+  .cats-arrow { width: 34px; height: 34px; margin-top: -17px; }
+  .cats-arrow.prev { left: -4px; }
+  .cats-arrow.next { right: -4px; }
+}
+
+.cats-bar { top: var(--topbar-h, 78px); }
+@media (max-width: 640px) {
+  .cats-bar { position: sticky; top: var(--topbar-h, 120px); }
+  .cats { padding: 10px 0; }
+  .cats .chip { height: 36px; padding: 0 14px; font-size: 13px; }
+  #catalogo { scroll-margin-top: calc(var(--topbar-h, 120px) + 60px); }
+}

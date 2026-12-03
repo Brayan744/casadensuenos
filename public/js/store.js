@@ -1,4 +1,4 @@
-import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=5';
+import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=6';
 
 const state = { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false };
 let products = [];
@@ -15,6 +15,9 @@ $('#year').textContent = new Date().getFullYear();
 
 // Barra superior con sombra al hacer scroll
 addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', scrollY > 10), { passive: true });
+// Altura real de la cabecera para que la barra de categorías quede justo debajo
+const setTopbarH = () => document.documentElement.style.setProperty('--topbar-h', $('#topbar').offsetHeight + 'px');
+setTopbarH(); addEventListener('resize', setTopbarH);
 
 // ── Carga ──
 async function load() {
@@ -37,7 +40,32 @@ async function loadCategories() {
   const total = categories.reduce((s, c) => s + c.count, 0);
   $('#cats').innerHTML = [`<button class="chip ${!state.category ? 'active' : ''}" data-cat="">Todo <span class="count">${total}</span></button>`]
     .concat(categories.map(c => `<button class="chip ${state.category === c.name ? 'active' : ''}" data-cat="${esc(c.name)}">${esc(c.name)} <span class="count">${c.count}</span></button>`)).join('');
+  requestAnimationFrame(() => { centerActiveCat(false); updateCatArrows(); });
 }
+
+// ── Barra de categorías deslizable ──
+const catsEl = $('#cats');
+function updateCatArrows() {
+  const max = catsEl.scrollWidth - catsEl.clientWidth;
+  const left = catsEl.scrollLeft > 4, right = catsEl.scrollLeft < max - 4;
+  $('#catsWrap').classList.toggle('can-left', left);
+  $('#catsWrap').classList.toggle('can-right', right);
+}
+function centerActiveCat(smooth = true) {
+  const a = $('#cats .chip.active'); if (!a) return;
+  const target = a.offsetLeft - (catsEl.clientWidth - a.offsetWidth) / 2;
+  catsEl.scrollTo({ left: Math.max(0, target), behavior: smooth ? 'smooth' : 'auto' });
+}
+catsEl.addEventListener('scroll', updateCatArrows, { passive: true });
+addEventListener('resize', updateCatArrows);
+$('#catsPrev').addEventListener('click', () => catsEl.scrollBy({ left: -catsEl.clientWidth * .7, behavior: 'smooth' }));
+$('#catsNext').addEventListener('click', () => catsEl.scrollBy({ left: catsEl.clientWidth * .7, behavior: 'smooth' }));
+// Arrastrar con el mouse en PC
+let drag = null;
+catsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') drag = { x: e.clientX, left: catsEl.scrollLeft, moved: false }; });
+addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 5) { drag.moved = true; catsEl.classList.add('dragging'); } catsEl.scrollLeft = drag.left - dx; });
+addEventListener('pointerup', () => { if (drag?.moved) catsEl.addEventListener('click', ev => ev.stopPropagation(), { capture: true, once: true }); drag = null; catsEl.classList.remove('dragging'); });
+
 
 function renderSkeleton() {
   $('#grid').innerHTML = Array.from({ length: 8 }, () => `<div class="pcard" style="pointer-events:none"><div class="pcard-media skeleton"></div><div class="pcard-body"><div class="skeleton" style="height:10px;width:40%"></div><div class="skeleton" style="height:14px;width:90%;margin-top:6px"></div><div class="skeleton" style="height:18px;width:50%;margin-top:8px"></div></div></div>`).join('');
@@ -163,6 +191,7 @@ $('#cats').addEventListener('click', e => {
   const c = e.target.closest('[data-cat]'); if (!c) return;
   state.category = c.dataset.cat;
   $$('#cats .chip').forEach(x => x.classList.toggle('active', x === c));
+  centerActiveCat();
   load();
   document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
 });
