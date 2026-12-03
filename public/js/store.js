@@ -1,4 +1,4 @@
-import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=3';
+import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=4';
 
 const state = { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false };
 let products = [];

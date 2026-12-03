@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=3">
-  <link rel="stylesheet" href="/css/store.css?v=3">
+  <link rel="stylesheet" href="/css/base.css?v=4">
+  <link rel="stylesheet" href="/css/store.css?v=4">
 </head>
 <body>
   <div class="announce">
@@ -37,7 +37,7 @@
       </label>
       <nav class="top-actions">
         <a class="btn btn-ghost hide-md" href="#catalogo">Catálogo</a>
-        <a class="btn btn-ghost hide-md" href="#visitanos">Visítanos</a>
+        <a class="btn btn-loc" href="#visitanos" aria-label="Ver la ubicación del local"><span data-icon="pin"></span>Ubicación</a>
         <a class="btn btn-wa" id="waTop" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span class="hide-sm">Escríbenos</span></a>
       </nav>
     </div>
@@ -59,6 +59,11 @@
             <li><span data-icon="shield"></span>Compra segura</li>
             <li><span data-icon="heart"></span>+6.900 clientes nos siguen</li>
           </ul>
+          <a class="hero-loc" href="#visitanos">
+            <span class="hero-loc-ico" data-icon="pin"></span>
+            <span><strong>Visita nuestro local en Turbaco</strong><small>Urb. La Granja, Edificio Horeb, Local 1 · Toca para ver la ubicación</small></span>
+            <span class="hero-loc-go" data-icon="arrowRight"></span>
+          </a>
         </div>
         <div class="hero-art" id="heroArt" aria-hidden="true">
           <div class="hero-img a skeleton"></div>
@@ -130,7 +135,7 @@
     <section class="visit" id="visitanos">
       <div class="wrap visit-in">
         <div class="visit-card">
-          <span class="eyebrow">Nuestro punto físico</span>
+          <span class="eyebrow">📍 Ubicación · Nuestro punto físico</span>
           <h2 class="serif">Te esperamos con amor y gratitud</h2>
           <ul class="visit-list">
             <li><span data-icon="pin"></span><div><strong>Dirección</strong><p>Urbanización La Granja, Edificio HOREB, Local 1<br>Turbaco, Bolívar</p></div></li>
@@ -138,6 +143,7 @@
             <li><span data-icon="whatsapp"></span><div><strong>WhatsApp</strong><p>+57 300 195 8435</p></div></li>
           </ul>
           <div class="hero-cta">
+            <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Urbanizaci%C3%B3n%20La%20Granja%20Edificio%20Horeb%2C%20Turbaco%2C%20Bol%C3%ADvar" target="_blank" rel="noopener"><span data-icon="pin"></span>Cómo llegar (Google Maps)</a>
             <a class="btn btn-wa" id="waVisit" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>Escribir por WhatsApp</a>
             <a class="btn" href="https://www.instagram.com/casadensuenosmjac/" target="_blank" rel="noopener"><span data-icon="instagram"></span>@casadensuenosmjac</a>
           </div>
@@ -185,6 +191,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/store.js?v=3"></script>
+  <script type="module" src="/js/store.js?v=4"></script>
 </body>
 </html>

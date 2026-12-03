@@ -198,3 +198,21 @@
   .pm-media { position: relative; min-height: 520px; }
   .pm-media img { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
+
+/* Ubicación */
+.btn-loc { --bg: var(--gold-50); --fg: var(--gold-700); --bd: var(--gold-300); font-weight: 600; }
+.btn-loc [data-icon] svg { width: 18px; height: 18px; }
+.hero-loc { margin-top: 26px; display: flex; align-items: center; gap: 14px; max-width: 520px; padding: 14px 16px; border-radius: 18px; background: #fff; border: 1px solid var(--gold-100); box-shadow: var(--shadow-sm); transition: transform .2s var(--ease), box-shadow .2s, border-color .2s; }
+.hero-loc:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--gold-300); }
+.hero-loc-ico { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, #c9a24c, #a9842f); color: #fff; display: grid !important; place-items: center; flex: none; }
+.hero-loc-ico svg { width: 22px !important; height: 22px !important; }
+.hero-loc strong { display: block; font-size: 15px; font-weight: 600; }
+.hero-loc small { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.hero-loc-go { margin-left: auto; color: var(--gold-600); }
+#visitanos { scroll-margin-top: 90px; }
+@media (max-width: 640px) {
+  .top-actions { gap: 8px; }
+  .btn-loc { height: 42px; padding: 0 14px; }
+  .top-actions .btn-wa { height: 42px; width: 46px; padding: 0; }
+  .hero-loc { margin-top: 20px; }
+}
