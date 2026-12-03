@@ -1,4 +1,4 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=4';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=5';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();

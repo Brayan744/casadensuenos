@@ -1,4 +1,4 @@
-import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=4';
+import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=5';
 
 const state = { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false };
 let products = [];
@@ -59,7 +59,6 @@ function priceHTML(p, big = false) {
 
 function render() {
   let list = products;
-  if (state.onlyAvail) list = list.filter(p => p.available);
   if (state.onlyPrice) list = list.filter(p => p.price > 0);
 
   $('#resultsTitle').textContent = state.q ? `Resultados para “${state.q}”` : (state.category || 'Todo el catálogo');
@@ -74,9 +73,8 @@ function render() {
     const badges = [
       p.featured ? '<span class="badge badge-gold">★ Destacado</span>' : '',
       d ? `<span class="badge badge-rose">-${d}%</span>` : '',
-      !p.available ? '<span class="badge badge-gray">Agotado</span>' : '',
     ].join('');
-    return `<button class="pcard ${p.available ? '' : 'soldout'}" data-id="${p.id}" aria-label="${esc(p.name)}">
+    return `<button class="pcard" data-id="${p.id}" aria-label="${esc(p.name)}">
       <div class="pcard-media">
         <img src="${esc(p.image || PLACEHOLDER)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${PLACEHOLDER}'">
         <div class="pcard-badges">${badges}</div>
@@ -108,7 +106,7 @@ function openProduct(id) {
   $('#pmCat').textContent = p.category;
   $('#pmName').textContent = p.name;
   $('#pmPrice').innerHTML = priceHTML(p, true);
-  $('#pmStock').innerHTML = p.available ? '' : '<span class="badge badge-gray">Agotado por ahora · pregunta por reposición</span>';
+  $('#pmStock').innerHTML = '';
   $('#pmDesc').textContent = p.description || 'Pregúntanos por medidas, colores y diseños disponibles.';
   // Opciones de medida/talla (opcionales): variantes con precio o tallas en texto
   const pv = pricedVariants(p);
@@ -183,12 +181,11 @@ $('#presets').addEventListener('click', e => {
   syncPresets(); load();
 });
 function syncPresets() { $$('#presets [data-min]').forEach(b => b.classList.toggle('active', String(state.min) === b.dataset.min && String(state.max) === b.dataset.max && (state.min !== '' || state.max !== ''))); }
-$('#onlyAvail').addEventListener('change', e => { state.onlyAvail = e.target.checked; render(); });
 $('#onlyPrice').addEventListener('change', e => { state.onlyPrice = e.target.checked; render(); });
 $('#clearFilters').addEventListener('click', () => {
-  Object.assign(state, { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false });
+  Object.assign(state, { q: '', category: '', sort: 'featured', min: '', max: '', onlyPrice: false });
   $('#q').value = ''; $('#sort').value = 'featured'; $('#min').value = ''; $('#max').value = '';
-  $('#onlyAvail').checked = false; $('#onlyPrice').checked = false;
+  $('#onlyPrice').checked = false;
   syncPresets(); loadCategories(); load();
 });
 

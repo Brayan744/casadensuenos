@@ -76,6 +76,13 @@ if (!db.prepare("SELECT 1 FROM pragma_table_info('products') WHERE name = 'varia
   db.exec("ALTER TABLE products ADD COLUMN variants TEXT NOT NULL DEFAULT '[]'");
 }
 
+// Ajuste único: dejar todo el stock en 0 (solo si aún no hay ventas registradas)
+if (!db.prepare("SELECT 1 FROM settings WHERE key = 'stock_reset_v1'").get()) {
+  const ventas = db.prepare('SELECT COUNT(*) AS n FROM sales').get().n;
+  if (ventas === 0) db.exec('UPDATE products SET stock = 0');
+  db.prepare("INSERT INTO settings (key, value) VALUES ('stock_reset_v1', datetime('now'))").run();
+}
+
 // Datos iniciales (productos sacados del Instagram de la tienda)
 const count = db.prepare('SELECT COUNT(*) AS n FROM products').get().n;
 if (count === 0) {
