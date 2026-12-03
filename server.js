@@ -372,8 +372,15 @@ app.use('/api/admin', admin);
 
 // ── Estáticos ──
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '30d', immutable: true }));
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
-app.get('/admin*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
+app.use(express.static(path.join(__dirname, 'public'), {
+  extensions: ['html'],
+  setHeaders(res, file) {
+    // HTML, JS y CSS siempre se revalidan: así cada despliegue se ve al instante
+    if (/\.(html|js|css)$/.test(file)) res.setHeader('Cache-Control', 'no-cache');
+    else res.setHeader('Cache-Control', 'public, max-age=86400');
+  },
+}));
+app.get('/admin*', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'public', 'admin.html')); });
 
 // Página para compartir un producto: WhatsApp/Facebook leen estas etiquetas y muestran la foto
 const htmlEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -408,6 +415,7 @@ app.get('/p/:id', (req, res) => {
 });
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Ruta no encontrada' });
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 

@@ -1,4 +1,4 @@
-import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js';
+import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=3';
 
 const state = { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false };
 let products = [];
@@ -9,7 +9,7 @@ const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { 
 paintIcons();
 
 // WhatsApp
-const hello = 'Hola CasaDensueños 👋, vengo de su página web y quisiera más información.';
+const hello = 'Hola CasaDensueños, vengo de su página web y quisiera más información.';
 ['waTop', 'waHero', 'waVisit', 'waFloat', 'waHelp'].forEach(id => { const a = document.getElementById(id); if (a) a.href = waLink(hello); });
 $('#year').textContent = new Date().getFullYear();
 
@@ -127,7 +127,7 @@ function openProduct(id) {
       : basePrice();
     const hint = $('#pmSizeHint'); if (hint) hint.textContent = chosen ? `Elegiste: ${chosen.label}. Toca de nuevo para quitarla.` : '¿No sabes tu medida? Escríbenos sin elegir y te asesoramos.';
     const lines = [
-      'Hola CasaDensueños 👋, quiero cotizar este producto:',
+      'Hola CasaDensueños, quiero cotizar este producto:',
       `*${p.name}*`,
     ];
     if (opts.length) {
