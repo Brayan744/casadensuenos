@@ -110,26 +110,52 @@ function openProduct(id) {
   $('#pmPrice').innerHTML = priceHTML(p, true);
   $('#pmStock').innerHTML = p.available ? '' : '<span class="badge badge-gray">Agotado por ahora · pregunta por reposición</span>';
   $('#pmDesc').textContent = p.description || 'Pregúntanos por medidas, colores y diseños disponibles.';
+  // Opciones de medida/talla (opcionales): variantes con precio o tallas en texto
   const pv = pricedVariants(p);
-  const setWa = v => {
-    const pr = v ? v.price : p.price;
-    const msg = `Hola CasaDensueños 👋, me interesa: *${p.name}*${v ? ` — medida *${v.label}*` : ''}${pr ? ` (${money(pr)})` : ''}. ¿Está disponible?`;
-    $('#pmWa').href = waLink(msg);
+  const opts = pv.length ? pv : (p.sizes ? p.sizes.split(',').map(t => ({ label: t.trim(), price: 0 })).filter(o => o.label) : []);
+  const isVar = pv.length > 0;
+  let chosen = null;
+  const link = `${location.origin}/p/${p.id}`;
+  const basePrice = () => {
+    if (pv.length > 1) { const min = Math.min(...pv.map(v => v.price)), max = Math.max(...pv.map(v => v.price)); if (min !== max) return `<span class="price-from">Desde</span><span class="price">${money(min)}</span>`; }
+    return priceHTML(p, true);
   };
-  if (pv.length) {
-    $('#pmSizes').innerHTML = `<span class="label">Elige la medida</span><div class="pm-variants">${pv.map((v, i) => `<button class="variant ${i === 0 ? 'active' : ''}" data-vi="${i}"><span>${esc(v.label)}</span><strong>${money(v.price)}</strong></button>`).join('')}</div>`;
-    const pick = i => {
-      $$('#pmSizes .variant').forEach((b, k) => b.classList.toggle('active', k === i));
-      $('#pmPrice').innerHTML = `<span class="price">${money(pv[i].price)}</span><span class="muted" style="font-size:14px">· ${esc(pv[i].label)}</span>`;
-      setWa(pv[i]);
+  const update = () => {
+    $$('#pmSizes [data-vi]').forEach((b, k) => b.classList.toggle('active', opts[k] === chosen));
+    $('#pmPrice').innerHTML = chosen && chosen.price
+      ? `<span class="price">${money(chosen.price)}</span><span class="muted" style="font-size:14px">· ${esc(chosen.label)}</span>`
+      : basePrice();
+    const hint = $('#pmSizeHint'); if (hint) hint.textContent = chosen ? `Elegiste: ${chosen.label}. Toca de nuevo para quitarla.` : '¿No sabes tu medida? Escríbenos sin elegir y te asesoramos.';
+    const lines = [
+      'Hola CasaDensueños 👋, quiero cotizar este producto:',
+      `*${p.name}*`,
+    ];
+    if (opts.length) {
+      lines.push(chosen
+        ? `${isVar ? 'Medida' : 'Talla'}: *${chosen.label}*${chosen.price ? ` (${money(chosen.price)})` : ''}`
+        : `${isVar ? 'Medida' : 'Talla'}: aún no la sé, ¿me ayudan a elegir?`);
+    } else if (p.price) {
+      lines.push(`Precio: ${money(p.price)}`);
+    }
+    lines.push('', link, '', '¿Está disponible?');
+    $('#pmWa').href = waLink(lines.join('\n'));
+  };
+  if (opts.length) {
+    const word = isVar ? 'medida' : 'talla';
+    $('#pmSizes').innerHTML = `<span class="label">Elige tu ${word} <span class="muted">(opcional)</span></span>
+      <div class="pm-variants">${opts.map((v, i) => `<button class="variant ${v.price ? '' : 'no-price'}" data-vi="${i}"><span>${esc(v.label)}</span>${v.price ? `<strong>${money(v.price)}</strong>` : ''}</button>`).join('')}</div>
+      <p class="size-hint" id="pmSizeHint"></p>`;
+    $('#pmSizes').onclick = e => {
+      const b = e.target.closest('[data-vi]'); if (!b) return;
+      const o = opts[Number(b.dataset.vi)];
+      chosen = chosen === o ? null : o;
+      update();
     };
-    $('#pmSizes').onclick = e => { const b = e.target.closest('[data-vi]'); if (b) pick(Number(b.dataset.vi)); };
-    pick(0);
   } else {
-    $('#pmSizes').innerHTML = p.sizes ? `<span class="label">Medidas / tallas</span><div class="pm-sizes">${p.sizes.split(',').map(s => `<span class="chip" style="cursor:default;height:32px">${esc(s.trim())}</span>`).join('')}</div>` : '';
+    $('#pmSizes').innerHTML = '';
     $('#pmSizes').onclick = null;
-    setWa(null);
   }
+  update();
   openModal($('#productModal'));
 }
 
@@ -180,3 +206,9 @@ $('[data-close-filters]').addEventListener('click', closeFilters);
 await loadCategories();
 await load();
 heroImages(products);
+const shared = Number(new URLSearchParams(location.search).get('p'));
+if (shared) {
+  history.replaceState(null, '', location.pathname);
+  if (!products.some(x => x.id === shared)) { try { products.push(await api(`/api/products/${shared}`)); } catch { /* no existe */ } }
+  openProduct(shared);
+}

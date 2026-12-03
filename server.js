@@ -374,6 +374,38 @@ app.use('/api/admin', admin);
 app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '30d', immutable: true }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
 app.get('/admin*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'admin.html')));
+
+// Página para compartir un producto: WhatsApp/Facebook leen estas etiquetas y muestran la foto
+const htmlEsc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+app.get('/p/:id', (req, res) => {
+  const p = withVariants(db.prepare('SELECT id, name, category, description, price, image, variants FROM products WHERE id = ? AND active = 1').get(int(req.params.id)));
+  if (!p) return res.redirect('/');
+  const base = `${req.protocol}://${req.get('host')}`;
+  const img = p.image && !p.image.endsWith('.svg') ? base + p.image : `${base}/img/logo.png`;
+  const prices = p.variants.filter(v => v.price > 0).map(v => v.price);
+  const fmt = n => '$' + Number(n).toLocaleString('es-CO');
+  const priceTxt = prices.length > 1 ? `Desde ${fmt(Math.min(...prices))}` : p.price ? fmt(p.price) : 'Consultar precio';
+  const desc = `${priceTxt} · ${p.category} · CasaDensueños, lencería para tu hogar. Envíos a todo el país.`;
+  const target = `/?p=${p.id}`;
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.type('html').send(`<!doctype html><html lang="es"><head><meta charset="utf-8">
+<title>${htmlEsc(p.name)} · CasaDensueños</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${htmlEsc(desc)}">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="CasaDensueños">
+<meta property="og:title" content="${htmlEsc(p.name)}">
+<meta property="og:description" content="${htmlEsc(desc)}">
+<meta property="og:image" content="${htmlEsc(img)}">
+<meta property="og:image:alt" content="${htmlEsc(p.name)}">
+<meta property="og:url" content="${htmlEsc(base + '/p/' + p.id)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<meta http-equiv="refresh" content="0; url=${target}">
+</head><body style="font-family:sans-serif;text-align:center;padding:40px">
+<script>location.replace(${JSON.stringify(target)});</script>
+<p><a href="${target}">Ver ${htmlEsc(p.name)}</a></p></body></html>`);
+});
 app.use((req, res) => {
   if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Ruta no encontrada' });
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

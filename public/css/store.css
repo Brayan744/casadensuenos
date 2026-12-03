@@ -190,3 +190,11 @@
 .variant:hover { border-color: var(--gold-300); }
 .variant.active { border-color: var(--gold); background: var(--gold-50); box-shadow: 0 0 0 3px var(--gold-50); }
 .variant.active span { color: var(--gold-700); }
+
+.variant.no-price { align-content: center; min-height: 46px; }
+.variant.no-price span { font-size: 14px; font-weight: 500; color: var(--ink); }
+.size-hint { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-3); }
+@media (min-width: 641px) {
+  .pm-media { position: relative; min-height: 520px; }
+  .pm-media img { position: absolute; inset: 0; height: 100%; max-height: none; }
+}
