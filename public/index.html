@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CasaDensueños · Lencería para tu hogar</title>
+  <meta name="description" content="Edredones, colchas, sábanas, cobijas, toallas, decoración y más. Lencería para tu hogar en Turbaco y Cartagena. Envíos a todo el país.">
+  <meta name="theme-color" content="#fdfaf4">
+  <meta property="og:title" content="CasaDensueños · Lencería para tu hogar">
+  <meta property="og:description" content="Edredones, colchas, sábanas, cobijas y más. Envíos a todo el país.">
+  <meta property="og:image" content="/img/logo.png">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/store.css">
+</head>
+<body>
+  <div class="announce">
+    <div class="wrap announce-in">
+      <span>✦ Envíos a todo el país</span>
+      <span class="hide-sm">✦ Domicilios en Cartagena y Turbaco</span>
+      <span class="hide-sm">✦ Calidad que se siente</span>
+    </div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="wrap topbar-in">
+      <a href="/" class="brand" aria-label="CasaDensueños, inicio">
+        <img src="/img/logo-wide.png" alt="CasaDensueños · Lencería de hogar" class="brand-logo" width="123" height="60">
+      </a>
+      <label class="search input-icon" for="q">
+        <span class="sr-only">Buscar productos</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" class="input" type="search" placeholder="Busca edredones, sábanas, toallas…" autocomplete="off">
+      </label>
+      <nav class="top-actions">
+        <a class="btn btn-ghost hide-md" href="#catalogo">Catálogo</a>
+        <a class="btn btn-ghost hide-md" href="#visitanos">Visítanos</a>
+        <a class="btn btn-wa" id="waTop" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span class="hide-sm">Escríbenos</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <span class="eyebrow">Turbaco · Cartagena · Todo Colombia</span>
+          <h1 class="serif">Lencería que convierte tu casa en <em>hogar</em></h1>
+          <p>Colchas y edredones doble faz, sábanas, tendidos, toallas y decoración con diseños hermosos y suaves al tacto. Elige tu favorito y pregúntanos por medidas y colores.</p>
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-gold btn-lg">Ver catálogo <span data-icon="arrowRight"></span></a>
+            <a class="btn btn-lg" id="waHero" target="_blank" rel="noopener"><span data-icon="whatsapp"></span> Pedir asesoría</a>
+          </div>
+          <ul class="hero-trust">
+            <li><span data-icon="truck"></span>Envíos nacionales</li>
+            <li><span data-icon="shield"></span>Compra segura</li>
+            <li><span data-icon="heart"></span>+6.900 clientes nos siguen</li>
+          </ul>
+        </div>
+        <div class="hero-art" id="heroArt" aria-hidden="true">
+          <div class="hero-img a skeleton"></div>
+          <div class="hero-img b skeleton"></div>
+          <div class="hero-img c skeleton"></div>
+          <div class="hero-seal"><img src="/img/logo-wide.png" alt=""></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cats-bar" aria-label="Categorías">
+      <div class="wrap">
+        <div class="cats" id="cats"></div>
+      </div>
+    </section>
+
+    <section class="catalog wrap" id="catalogo">
+      <aside class="filters" id="filters">
+        <div class="filters-head">
+          <h3 class="serif">Filtrar</h3>
+          <button class="btn btn-icon btn-ghost show-md" data-close-filters aria-label="Cerrar filtros"><span data-icon="x"></span></button>
+        </div>
+        <div class="filter-block">
+          <span class="label">Ordenar por</span>
+          <select id="sort" class="select">
+            <option value="featured">Destacados</option>
+            <option value="new">Más recientes</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="name">Nombre (A–Z)</option>
+          </select>
+        </div>
+        <div class="filter-block">
+          <span class="label">Rango de precio</span>
+          <div class="price-range">
+            <input id="min" class="input" inputmode="numeric" placeholder="Mín.">
+            <span class="muted">—</span>
+            <input id="max" class="input" inputmode="numeric" placeholder="Máx.">
+          </div>
+          <div class="price-presets" id="presets">
+            <button class="chip" data-min="" data-max="50000">Hasta $50.000</button>
+            <button class="chip" data-min="50000" data-max="120000">$50.000 – $120.000</button>
+            <button class="chip" data-min="120000" data-max="">Más de $120.000</button>
+          </div>
+        </div>
+        <div class="filter-block">
+          <label class="switch"><input type="checkbox" id="onlyAvail"><span></span>Solo disponibles</label>
+          <label class="switch"><input type="checkbox" id="onlyPrice"><span></span>Solo con precio publicado</label>
+        </div>
+        <button class="btn btn-sm" id="clearFilters" style="width:100%"><span data-icon="refresh"></span>Limpiar filtros</button>
+        <div class="filters-help">
+          <span data-icon="whatsapp"></span>
+          <p>¿No encuentras lo que buscas? <a id="waHelp" target="_blank" rel="noopener">Escríbenos</a> y te mostramos todos los diseños disponibles.</p>
+        </div>
+      </aside>
+
+      <div class="results">
+        <div class="results-head">
+          <div>
+            <h2 class="serif" id="resultsTitle">Todo el catálogo</h2>
+            <p class="muted" id="resultsCount">Cargando…</p>
+          </div>
+          <button class="btn btn-sm show-md" id="openFilters"><span data-icon="filter"></span>Filtros</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="visit" id="visitanos">
+      <div class="wrap visit-in">
+        <div class="visit-card">
+          <span class="eyebrow">Nuestro punto físico</span>
+          <h2 class="serif">Te esperamos con amor y gratitud</h2>
+          <ul class="visit-list">
+            <li><span data-icon="pin"></span><div><strong>Dirección</strong><p>Urbanización La Granja, Edificio HOREB, Local 1<br>Turbaco, Bolívar</p></div></li>
+            <li><span data-icon="truck"></span><div><strong>Envíos</strong><p>A todo el país. Domicilios en Cartagena y Turbaco.</p></div></li>
+            <li><span data-icon="whatsapp"></span><div><strong>WhatsApp</strong><p>+57 300 195 8435</p></div></li>
+          </ul>
+          <div class="hero-cta">
+            <a class="btn btn-wa" id="waVisit" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>Escribir por WhatsApp</a>
+            <a class="btn" href="https://www.instagram.com/casadensuenosmjac/" target="_blank" rel="noopener"><span data-icon="instagram"></span>@casadensuenosmjac</a>
+          </div>
+        </div>
+        <div class="visit-map">
+          <iframe title="Mapa CasaDensueños" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Urbanizaci%C3%B3n%20La%20Granja%2C%20Turbaco%2C%20Bol%C3%ADvar&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <div class="brand">
+        <img src="/img/logo-wide-light.png" alt="CasaDensueños" class="brand-logo" width="123" height="60">
+      </div>
+      <p class="muted">© <span id="year"></span> CasaDensueños · Turbaco, Bolívar · Colombia</p>
+      <a class="muted admin-link" href="/admin"><span data-icon="lock"></span>Administración</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><span data-icon="whatsapp"></span></a>
+
+  <!-- Detalle de producto -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal product-modal" role="dialog" aria-modal="true" aria-labelledby="pmName">
+      <button class="btn btn-icon pm-close" data-close aria-label="Cerrar"><span data-icon="x"></span></button>
+      <div class="pm-grid">
+        <div class="pm-media"><img id="pmImg" alt=""></div>
+        <div class="pm-info">
+          <span class="badge badge-gold" id="pmCat"></span>
+          <h3 class="serif" id="pmName"></h3>
+          <div class="pm-price" id="pmPrice"></div>
+          <div id="pmStock"></div>
+          <p class="pm-desc" id="pmDesc"></p>
+          <div id="pmSizes"></div>
+          <a class="btn btn-wa btn-lg" id="pmWa" target="_blank" rel="noopener" style="width:100%"><span data-icon="whatsapp"></span>Preguntar por este producto</a>
+          <ul class="pm-perks">
+            <li><span data-icon="truck"></span>Envíos a todo el país</li>
+            <li><span data-icon="store"></span>Recógelo en nuestro local de Turbaco</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/store.js"></script>
+</body>
+</html>

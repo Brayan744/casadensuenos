@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Administración · CasaDensueños</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2a231c">
+  <link rel="icon" href="/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin">
+
+  <!-- Login -->
+  <section class="login hidden" id="login">
+    <div class="login-art">
+      <div class="login-art-in">
+        <img src="/img/logo-wide-light.png" alt="CasaDensueños" class="login-wide">
+        <p>Panel de administración · inventario y ventas</p>
+      </div>
+    </div>
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <img src="/img/logo-wide.png" alt="" class="login-logo">
+      <h1 class="serif">Bienvenida de nuevo</h1>
+      <p class="muted">Ingresa para administrar tu tienda.</p>
+      <div class="field"><label class="label" for="lu">Usuario</label>
+        <div class="input-icon"><span data-icon="user"></span><input class="input" id="lu" name="username" autocomplete="username" value="admin" required></div></div>
+      <div class="field"><label class="label" for="lp">Contraseña</label>
+        <div class="input-icon"><span data-icon="lock"></span><input class="input" id="lp" name="password" type="password" autocomplete="current-password" required></div></div>
+      <p class="login-err hidden" id="loginErr"></p>
+      <button class="btn btn-gold btn-lg" style="width:100%" type="submit">Entrar al panel</button>
+      <a href="/" class="back-store"><span data-icon="store"></span>Volver a la tienda</a>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div class="app hidden" id="app">
+    <aside class="side">
+      <a class="side-brand" href="/" target="_blank" title="Ver tienda">
+        <img src="/img/logo-wide-light.png" alt="CasaDensueños">
+        <small>Panel de administración</small>
+      </a>
+      <nav class="side-nav" id="nav">
+        <a href="#resumen" data-view="resumen"><span data-icon="chart"></span><span>Resumen</span></a>
+        <a href="#inventario" data-view="inventario"><span data-icon="box"></span><span>Inventario</span></a>
+        <a href="#venta" data-view="venta" class="nav-cta"><span data-icon="cart"></span><span>Nueva venta</span></a>
+        <a href="#ventas" data-view="ventas"><span data-icon="receipt"></span><span>Ventas</span></a>
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="/" target="_blank"><span data-icon="store"></span>Ver tienda</a>
+        <button class="side-link" id="logout"><span data-icon="logout"></span>Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- RESUMEN -->
+      <section class="view" id="view-resumen">
+        <header class="page-head">
+          <div><span class="eyebrow" id="todayLabel"></span><h1 class="serif">Resumen</h1></div>
+          <div class="head-actions">
+            <button class="btn" data-go="inventario"><span data-icon="plus"></span>Producto</button>
+            <button class="btn btn-gold" data-go="venta"><span data-icon="cart"></span>Registrar venta</button>
+          </div>
+        </header>
+        <div class="kpis" id="kpis"></div>
+        <div class="dash-grid">
+          <div class="card panel span-2">
+            <div class="panel-head"><h3>Ventas de los últimos 30 días</h3><span class="muted" id="seriesTotal"></span></div>
+            <div class="chart" id="chart"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-head"><h3>Métodos de pago <small class="muted">(este mes)</small></h3></div>
+            <div id="methods"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-head"><h3>Más vendidos <small class="muted">(30 días)</small></h3></div>
+            <div id="top"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-head"><h3>Stock bajo</h3><button class="btn btn-sm btn-ghost" data-go="inventario" data-filter="low">Ver todo</button></div>
+            <div id="lowStock"></div>
+          </div>
+          <div class="card panel">
+            <div class="panel-head"><h3>Últimas ventas</h3><button class="btn btn-sm btn-ghost" data-go="ventas">Ver todas</button></div>
+            <div id="recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INVENTARIO -->
+      <section class="view hidden" id="view-inventario">
+        <header class="page-head">
+          <div><span class="eyebrow">Productos</span><h1 class="serif">Inventario</h1></div>
+          <div class="head-actions"><button class="btn btn-gold" id="newProduct"><span data-icon="plus"></span>Nuevo producto</button></div>
+        </header>
+        <div class="inv-stats" id="invStats"></div>
+        <div class="card toolbar">
+          <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="invQ" type="search" placeholder="Buscar por nombre, código, categoría o descripción…"></div>
+          <select class="select" id="invCat"><option value="">Todas las categorías</option></select>
+          <select class="select" id="invStatus">
+            <option value="">Todo el stock</option>
+            <option value="ok">Con stock</option>
+            <option value="low">Stock bajo</option>
+            <option value="out">Agotados</option>
+            <option value="noprice">Sin precio</option>
+            <option value="hidden">Ocultos en tienda</option>
+          </select>
+          <div class="price-range"><input class="input" id="invMin" inputmode="numeric" placeholder="Precio mín."><input class="input" id="invMax" inputmode="numeric" placeholder="Precio máx."></div>
+          <select class="select" id="invSort">
+            <option value="new">Más recientes</option>
+            <option value="name">Nombre A–Z</option>
+            <option value="price_asc">Precio ↑</option>
+            <option value="price_desc">Precio ↓</option>
+            <option value="stock_asc">Stock ↑</option>
+            <option value="stock_desc">Stock ↓</option>
+          </select>
+          <div class="seg" id="invView">
+            <button class="active" data-v="table" title="Tabla"><span data-icon="list"></span></button>
+            <button data-v="cards" title="Tarjetas"><span data-icon="image"></span></button>
+          </div>
+        </div>
+        <p class="muted small" id="invCount"></p>
+        <div id="invList"></div>
+      </section>
+
+      <!-- NUEVA VENTA -->
+      <section class="view hidden" id="view-venta">
+        <header class="page-head">
+          <div><span class="eyebrow">Punto de venta · local físico</span><h1 class="serif">Nueva venta</h1></div>
+        </header>
+        <div class="pos">
+          <div class="pos-left">
+            <div class="card toolbar">
+              <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="posQ" type="search" placeholder="Busca el producto vendido por nombre o código…"></div>
+              <select class="select" id="posCat"><option value="">Todas</option></select>
+              <button class="btn" id="posCustom"><span data-icon="plus"></span>Ítem libre</button>
+            </div>
+            <div class="pos-grid" id="posGrid"></div>
+          </div>
+          <aside class="card cart">
+            <div class="cart-head"><h3 class="serif">Venta actual</h3><button class="btn btn-sm btn-ghost" id="cartClear">Vaciar</button></div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-form">
+              <div class="row2">
+                <div class="field"><label class="label" for="saleMethod">Método de pago</label>
+                  <select class="select" id="saleMethod">
+                    <option>Efectivo</option><option>Transferencia</option><option>Nequi</option><option>Daviplata</option><option>Tarjeta</option><option>Crédito / fiado</option>
+                  </select></div>
+                <div class="field"><label class="label" for="saleDay">Fecha</label><input class="input" id="saleDay" type="date"></div>
+              </div>
+              <div class="field"><label class="label" for="saleCustomer">Cliente <span class="muted">(opcional)</span></label><input class="input" id="saleCustomer" placeholder="Nombre o teléfono"></div>
+              <div class="row2">
+                <div class="field"><label class="label" for="saleDiscount">Descuento</label><input class="input" id="saleDiscount" inputmode="numeric" placeholder="$0"></div>
+                <div class="field"><label class="label" for="saleNotes">Nota</label><input class="input" id="saleNotes" placeholder="Opcional"></div>
+              </div>
+            </div>
+            <div class="cart-total">
+              <div><span class="muted">Subtotal</span><span id="cartSubtotal">$0</span></div>
+              <div><span class="muted">Descuento</span><span id="cartDiscount">$0</span></div>
+              <div class="grand"><span>Total</span><strong id="cartTotal">$0</strong></div>
+            </div>
+            <button class="btn btn-gold btn-lg" id="saleSave" style="width:100%"><span data-icon="check"></span>Registrar venta</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section class="view hidden" id="view-ventas">
+        <header class="page-head">
+          <div><span class="eyebrow">Historial</span><h1 class="serif">Ventas</h1></div>
+          <div class="head-actions">
+            <button class="btn" id="exportCsv"><span data-icon="download"></span>Exportar CSV</button>
+            <button class="btn btn-gold" data-go="venta"><span data-icon="plus"></span>Nueva venta</button>
+          </div>
+        </header>
+        <div class="card toolbar">
+          <div class="seg" id="range">
+            <button data-r="today">Hoy</button><button data-r="7">7 días</button><button data-r="month" class="active">Este mes</button><button data-r="30">30 días</button><button data-r="all">Todo</button>
+          </div>
+          <input class="input" type="date" id="fromDay" title="Desde">
+          <input class="input" type="date" id="toDay" title="Hasta">
+          <select class="select" id="salesMethod"><option value="">Todos los pagos</option><option>Efectivo</option><option>Transferencia</option><option>Nequi</option><option>Daviplata</option><option>Tarjeta</option><option>Crédito / fiado</option></select>
+          <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="salesQ" type="search" placeholder="Buscar cliente o producto…"></div>
+        </div>
+        <div class="kpis kpis-3" id="salesTotals"></div>
+        <div class="card" id="salesList"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <a href="#resumen" data-view="resumen"><span data-icon="chart"></span>Resumen</a>
+      <a href="#inventario" data-view="inventario"><span data-icon="box"></span>Inventario</a>
+      <a href="#venta" data-view="venta" class="bn-cta"><span data-icon="cart"></span>Vender</a>
+      <a href="#ventas" data-view="ventas"><span data-icon="receipt"></span>Ventas</a>
+    </nav>
+  </div>
+
+  <!-- Modal producto -->
+  <div class="modal-backdrop" id="productModal">
+    <form class="modal" id="productForm" style="width:min(100%,760px)">
+      <div class="modal-head"><h3 id="pfTitle">Nuevo producto</h3><button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Cerrar"><span data-icon="x"></span></button></div>
+      <div class="modal-body pf-grid">
+        <div class="pf-media">
+          <label class="drop" id="drop">
+            <img id="pfImg" alt="" class="hidden">
+            <span class="drop-hint" id="dropHint"><span data-icon="upload"></span><strong>Subir foto</strong><small>Arrastra o toca para elegir</small></span>
+            <input type="file" accept="image/*" id="pfFile" hidden>
+          </label>
+          <button type="button" class="btn btn-sm btn-ghost hidden" id="pfRemoveImg"><span data-icon="trash"></span>Quitar foto</button>
+          <label class="switch"><input type="checkbox" id="pfFeatured"><span></span>Destacado en la tienda</label>
+          <label class="switch"><input type="checkbox" id="pfActive" checked><span></span>Visible en la tienda</label>
+        </div>
+        <div>
+          <div class="field"><label class="label" for="pfName">Nombre *</label><input class="input" id="pfName" required maxlength="160" placeholder="Ej: Edredón doble faz + 2 fundas"></div>
+          <div class="row2">
+            <div class="field"><label class="label" for="pfCategory">Categoría</label><input class="input" id="pfCategory" list="catList" placeholder="Ej: Edredones"><datalist id="catList"></datalist></div>
+            <div class="field"><label class="label" for="pfSku">Código / referencia</label><input class="input" id="pfSku" placeholder="Opcional"></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label class="label" for="pfPrice">Precio de venta</label><input class="input money" id="pfPrice" inputmode="numeric" placeholder="$0"></div>
+            <div class="field"><label class="label" for="pfCompare">Precio antes <span class="muted">(oferta)</span></label><input class="input money" id="pfCompare" inputmode="numeric" placeholder="$0"></div>
+            <div class="field"><label class="label" for="pfCost">Costo <span class="muted">(privado)</span></label><input class="input money" id="pfCost" inputmode="numeric" placeholder="$0"></div>
+          </div>
+          <div class="field variants-box">
+            <div class="vb-head">
+              <span class="label" style="margin:0">Precios por medida <span class="muted">(opcional)</span></span>
+              <div class="vb-actions">
+                <button type="button" class="btn btn-sm btn-ghost" id="pfVarPreset" title="Sencilla, Doble, Queen, King">Medidas de cama</button>
+                <button type="button" class="btn btn-sm" id="pfVarAdd"><span data-icon="plus"></span>Medida</button>
+              </div>
+            </div>
+            <div id="pfVariants"></div>
+            <p class="muted small vb-hint" id="pfVarHint">Si agregas medidas, el precio de venta será el más bajo y en la tienda se mostrará “Desde”.</p>
+          </div>
+          <div class="row3">
+            <div class="field"><label class="label" for="pfStock">Stock actual</label><input class="input" id="pfStock" type="number" min="0" value="0"></div>
+            <div class="field"><label class="label" for="pfMin">Alerta si baja de</label><input class="input" id="pfMin" type="number" min="0" value="2"></div>
+            <div class="field"><label class="label">Margen</label><div class="margin" id="pfMargin">—</div></div>
+          </div>
+          <div class="field"><label class="label" for="pfSizes">Medidas / tallas <span class="muted">(separadas por coma)</span></label><input class="input" id="pfSizes" placeholder="Sencilla, Semidoble, Doble, Queen, King"></div>
+          <div class="field"><label class="label" for="pfDesc">Descripción</label><textarea class="input" id="pfDesc" rows="4" placeholder="Materiales, qué incluye, cuidados…"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-danger hidden" id="pfDelete" style="margin-right:auto"><span data-icon="trash"></span>Eliminar</button>
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-gold" id="pfSave"><span data-icon="check"></span>Guardar</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Modal elegir medida (punto de venta) -->
+  <div class="modal-backdrop" id="variantModal">
+    <div class="modal" style="width:min(100%,460px)">
+      <div class="modal-head"><h3 id="vmTitle">Elige la medida</h3><button type="button" class="btn btn-icon btn-ghost" data-close><span data-icon="x"></span></button></div>
+      <div class="modal-body"><p class="muted small" id="vmName" style="margin-top:0"></p><div class="vm-list" id="vmList"></div></div>
+    </div>
+  </div>
+
+  <!-- Modal ítem libre -->
+  <div class="modal-backdrop" id="customModal">
+    <form class="modal" id="customForm" style="width:min(100%,440px)">
+      <div class="modal-head"><h3>Ítem libre</h3><button type="button" class="btn btn-icon btn-ghost" data-close><span data-icon="x"></span></button></div>
+      <div class="modal-body">
+        <p class="muted small" style="margin-top:0">Para vender algo que no está en el inventario (no descuenta stock).</p>
+        <div class="field"><label class="label" for="cuName">Descripción</label><input class="input" id="cuName" required placeholder="Ej: Cojín decorativo"></div>
+        <div class="row2">
+          <div class="field"><label class="label" for="cuPrice">Precio unitario</label><input class="input money" id="cuPrice" inputmode="numeric" required placeholder="$0"></div>
+          <div class="field"><label class="label" for="cuQty">Cantidad</label><input class="input" id="cuQty" type="number" min="1" value="1"></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button type="button" class="btn" data-close>Cancelar</button><button class="btn btn-gold" type="submit">Agregar</button></div>
+    </form>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

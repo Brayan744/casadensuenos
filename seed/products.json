@@ -1,0 +1,3157 @@
+[
+ {
+  "name": "Edredón abullonado",
+  "category": "Edredones abullonados",
+  "description": "Edredón abullonado, suave y acolchado. Pregunta por los diseños disponibles para la medida de tu cama.",
+  "sizes": "",
+  "price": 150000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Doble",
+    "price": 150000
+   },
+   {
+    "label": "Queen",
+    "price": 160000
+   },
+   {
+    "label": "King",
+    "price": 170000
+   }
+  ]
+ },
+ {
+  "name": "Montreal",
+  "category": "Línea Montreal",
+  "description": "Línea Montreal. Pregunta por los diseños disponibles para la medida de tu cama.",
+  "sizes": "",
+  "price": 60000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 70000
+   },
+   {
+    "label": "Queen",
+    "price": 80000
+   },
+   {
+    "label": "King",
+    "price": 90000
+   }
+  ]
+ },
+ {
+  "name": "Sobrecama ANDREA",
+  "category": "Tendidos importados",
+  "description": "Sobrecama ANDREA.",
+  "sizes": "",
+  "price": 100000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de cuerpo",
+  "category": "Toallas y batas",
+  "description": "Toalla de cuerpo.",
+  "sizes": "",
+  "price": 45000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de cuerpo tipo playero",
+  "category": "Toallas y batas",
+  "description": "Toalla de cuerpo tipo playero.",
+  "sizes": "",
+  "price": 60000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño",
+  "category": "Toallas y batas",
+  "description": "Salida de baño.",
+  "sizes": "",
+  "price": 120000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño tela toalla",
+  "category": "Toallas y batas",
+  "description": "Salida de baño en tela toalla.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño tela cobija",
+  "category": "Toallas y batas",
+  "description": "Salida de baño en tela cobija.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño unicolor ZIGGY",
+  "category": "Toallas y batas",
+  "description": "Salida de baño unicolor ZIGGY.",
+  "sizes": "",
+  "price": 105000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Relleno de almohada",
+  "category": "Almohadas",
+  "description": "Relleno de almohada.",
+  "sizes": "",
+  "price": 20000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/placeholder.svg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín para coxis",
+  "category": "Almohadas",
+  "description": "Ideal para personas que pasan mucho tiempo sentadas. Elaborado en espuma inteligente que brinda confort.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-para-coxis.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Almohada Diamond",
+  "category": "Almohadas",
+  "description": "Almohada con varias posiciones para un mejor descanso según tu necesidad, con espuma inteligente.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/almohada-diamond.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Almohada cervical",
+  "category": "Almohadas",
+  "description": "Almohada con espuma inteligente que ayuda a mejorar los puntos de presión en cuello, hombros y espalda.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/almohada-cervical.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pantuflas · Animal print",
+  "category": "Pijamas y pantuflas",
+  "description": "Pantuflas hermosas y cómodas, ideales para descansar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pantuflas-animal-print.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pijama infantil sublimada · Niña",
+  "category": "Pijamas y pantuflas",
+  "description": "Pijama en piel de durazno sublimada, súper fresca y cómoda.",
+  "sizes": "4, 6, 8, 10, 12, 14",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pijama-infantil-sublimada-nina.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pijama infantil sublimada · Niño",
+  "category": "Pijamas y pantuflas",
+  "description": "Pijama en piel de durazno sublimada, súper fresca y cómoda.",
+  "sizes": "4, 6, 8, 10, 12, 14",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pijama-infantil-sublimada-nino.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pijama para dama",
+  "category": "Pijamas y pantuflas",
+  "description": "Pijama de tela súper fresca y de excelente calidad.",
+  "sizes": "S-M, L-XL",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pijama-para-dama.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Set x 6 tazas para café doradas",
+  "category": "Mesa y cocina",
+  "description": "Set de 6 tazas con plato para café, con detalles dorados. Un lujo para atender a tus visitas.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-x-6-tazas-para-cafe-doradas.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Azucarero navideño · Papá Noel",
+  "category": "Navidad",
+  "description": "Azucarero de cerámica, ideal para tu cocina y estación de café.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/azucarero-navideno-papa-noel.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Servilletero navideño · Papá Noel",
+  "category": "Navidad",
+  "description": "Servilletero de cerámica navideño.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/servilletero-navideno-papa-noel.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Kit de pocillos navideño en caja",
+  "category": "Navidad",
+  "description": "Kit de pocillos navideños en su caja, ideal para regalar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/kit-de-pocillos-navideno-en-caja.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de mano navideña bordada",
+  "category": "Navidad",
+  "description": "Toalla de mano con bordado navideño, 100% algodón. Precio por unidad.",
+  "sizes": "50 x 80 cm",
+  "price": 12000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/toalla-de-navidad-bordada.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Camino de mesa o pie de cama navideño",
+  "category": "Navidad",
+  "description": "Camino de mesa navideño con las medidas ideales para usarlo también como pie de cama.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/camino-de-mesa-o-pie-de-cama-navideno.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Camino de mesa navideño · Renos",
+  "category": "Navidad",
+  "description": "Decora tu mesa en esta época tan especial.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/camino-de-mesa-navideno-renos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Frazada navideña · Renos",
+  "category": "Navidad",
+  "description": "Frazada o manta navideña para sofá: un toque acogedor y elegante para tus muebles.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/frazada-navidena-renos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojines navideños plateados + frazada",
+  "category": "Navidad",
+  "description": "La combinación perfecta: cojines navideños plateados con frazada.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojines-navidenos-plateados-frazada.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojines navideños · Papá Noel",
+  "category": "Navidad",
+  "description": "Cojines navideños ideales para cama o sofá. Combínalos con tu edredón.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojines-navidenos-papa-noel.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojines navideños velvet bordados",
+  "category": "Navidad",
+  "description": "Cojines en tela velvet con bordados navideños.",
+  "sizes": "45 x 45 cm",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojines-navidenos-velvet-bordados.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Cojines navideños · Verde",
+  "category": "Navidad",
+  "description": "Cojines navideños en tonos verdes: un color atemporal y muy tradicional.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojines-navidenos-verde.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Camino de mesa jacquard importado · Champaña",
+  "category": "Decoración",
+  "description": "Tela jacquard importada con detalles metalizados. Para mesa de 6 puestos.",
+  "sizes": "33 cm x 2.00 m",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/camino-de-mesa-jacquard-importado-champana.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Camino de mesa jacquard metalizado",
+  "category": "Decoración",
+  "description": "Camino de mesa con detalles metalizados que lo hacen elegante y único.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/camino-de-mesa-jacquard-metalizado.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Alfombra decorativa · Gris plata",
+  "category": "Decoración",
+  "description": "Alfombra decorativa ideal para sala, comedor y habitación.",
+  "sizes": "1.50 x 2.00 m",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/alfombra-decorativa-gris-plata.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Alfombra decorativa · Beige",
+  "category": "Decoración",
+  "description": "Hermosa alfombra para decorar tu sala, comedor o habitación.",
+  "sizes": "2.00 x 1.50 m",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/alfombra-decorativa-beige.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Guirnalda decorativa HOME",
+  "category": "Decoración",
+  "description": "Guirnalda de madera con letras HOME: detalles que hacen acogedores tus espacios.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/guirnalda-decorativa-home.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Jarrón + eucalipto + florecitas",
+  "category": "Decoración",
+  "description": "Arreglo completo: jarrón, eucalipto y florecitas. ¡Todo disponible!",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/jarron-eucalipto-florecitas.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Jarrones decorativos blanco y dorado",
+  "category": "Decoración",
+  "description": "Jarrones decorativos en tonos que mezclan elegancia y sofisticación.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/jarrones-decorativos-blanco-y-dorado.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Set de ánforas · Dorado texturizado",
+  "category": "Decoración",
+  "description": "Elementos decorativos con colores que resaltan la elegancia.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-de-anforas-dorado-texturizado.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Set de ánforas · Rosas doradas",
+  "category": "Decoración",
+  "description": "Lujo y elegancia en tu hogar. Puedes llevarlas en set o por separado.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-de-anforas-rosas-doradas.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Set de ánforas · Plateado geométrico",
+  "category": "Decoración",
+  "description": "Pieza de decoración espectacular que deja una sensación de elegancia en tus espacios.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-de-anforas-plateado-geometrico.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Set de ánforas · Blanco y dorado",
+  "category": "Decoración",
+  "description": "Set de ánforas, perfectas para comedores y mesas de centro. Puedes llevarlas en set o por separado.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-de-anforas-blanco-y-dorado.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Hamaca 100% algodón",
+  "category": "Decoración",
+  "description": "Hamaca elaborada 100% en algodón, en colores neutros.",
+  "sizes": "1.60 m ancho x 3.50 m largo",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/hamaca-100-algodon.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Cobija ovejera",
+  "category": "Cojines y pie de cama",
+  "description": "Cobija ovejera de diseño moderno y gran suavidad.",
+  "sizes": "2.10 x 2.10 m aprox.",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cobija-ovejera.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Frazada decorativa para sofá",
+  "category": "Cojines y pie de cama",
+  "description": "Frazadas decorativas para sofá: elegancia y confort al mismo tiempo.",
+  "sizes": "Palo de rosa, Beige, Nude, Gris",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/frazada-decorativa-para-sofa.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pie de cama decorativo · Crochet y borlas",
+  "category": "Cojines y pie de cama",
+  "description": "Pie de cama con detalles en crochet y borlas, elaborado en tela con fibras naturales.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pie-de-cama-decorativo-crochet-y-borlas.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Pie de cama decorativo · Bordado amarillo",
+  "category": "Cojines y pie de cama",
+  "description": "Pie de cama para complementar con tus cojines y hacer de tu habitación un espacio ideal para descansar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/pie-de-cama-decorativo-bordado-amarillo.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojines importados decorativos",
+  "category": "Cojines y pie de cama",
+  "description": "Nueva colección de cojines importados. Combínalos como prefieras.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojines-importados-decorativos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Trío de cojines decorativos",
+  "category": "Cojines y pie de cama",
+  "description": "Trío de cojines decorativos con detalles hermosos. Úsalos en tu sala o habitación.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/trio-de-cojines-decorativos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Tribal café",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-tribal-cafe.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Étnico terracota",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-etnico-terracota.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Rombos café",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-rombos-cafe.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Étnico azul",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-etnico-azul.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Rombos terracota",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-rombos-terracota.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Cojín decorativo bordado · Ramas gris",
+  "category": "Cojines y pie de cama",
+  "description": "Hermoso cojín decorativo con borlas. Ideal para sala o habitación: dale un toque de elegancia a tu hogar.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/cojin-decorativo-bordado-ramas-gris.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Kit x 3 toallas de cuerpo",
+  "category": "Toallas y batas",
+  "description": "Kit de 3 toallas de cuerpo elaboradas en 100% algodón.",
+  "sizes": "70 x 140 cm",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/kit-x-3-toallas-de-cuerpo.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño o levantadora · Zig-zag",
+  "category": "Toallas y batas",
+  "description": "Salida de baño o levantadora con diseños y colores hermosos. Suave al tacto.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/salida-de-bano-o-levantadora-zig-zag.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño infantil con capucha",
+  "category": "Infantil",
+  "description": "Nuevos diseños en salidas de baño infantiles para niña y niño. Pregunta por la disponibilidad en tallas.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/salida-de-bano-infantil-con-capucha.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Salida de baño infantil · Batakids",
+  "category": "Infantil",
+  "description": "Salidas de baño infantiles, hermosas y muy suaves al tacto.",
+  "sizes": "Talla única",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/salida-de-bano-infantil-batakids.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla capucha infantil · Cars y Mickey",
+  "category": "Infantil",
+  "description": "Toalla con capucha para niños, suave y con secado ideal para su piel.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/poncho-toalla-infantil-cars-y-mickey.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla capucha infantil · Stitch y Princesas",
+  "category": "Infantil",
+  "description": "Toalla con capucha para niños, suave y con secado ideal para su piel.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/poncho-toalla-infantil-stitch-y-princesas.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla capucha infantil · Animalitos",
+  "category": "Infantil",
+  "description": "Toallas con capucha preciosas y muy suaves al tacto. Pregunta por los diseños disponibles.",
+  "sizes": "70 x 130 cm",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/toalla-con-capucha-infantil-animalitos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de cuerpo infantil · Spidey",
+  "category": "Infantil",
+  "description": "Toalla infantil 100% algodón.",
+  "sizes": "60 x 120 cm",
+  "price": 40000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/toalla-infantil-spidey.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de cuerpo infantil · Superhéroes Marvel",
+  "category": "Infantil",
+  "description": "Nueva colección de toallas infantiles 100% algodón.",
+  "sizes": "60 x 120 cm",
+  "price": 40000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/toallas-infantiles-superheroes-marvel.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Toalla de cuerpo infantil · Avengers",
+  "category": "Infantil",
+  "description": "Toalla infantil 100% algodón.",
+  "sizes": "60 x 120 cm",
+  "price": 40000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/toalla-infantil-avengers.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Edredón tipo español infantil · Daisy",
+  "category": "Infantil",
+  "description": "Edredón tipo español doble faz infantil.\nIncluye: 1 edredón doble faz y 1 funda de almohada (2 fundas si es cama doble).",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-infantil-daisy.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Cama sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Cama doble",
+    "price": 140000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español infantil · Goku",
+  "category": "Infantil",
+  "description": "Edredón tipo español doble faz infantil.\nIncluye: 1 edredón doble faz y 1 funda de almohada (2 fundas si es cama doble).",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-infantil-goku.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Cama sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Cama doble",
+    "price": 140000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español infantil · Gamer",
+  "category": "Infantil",
+  "description": "Edredón tipo español doble faz para niño.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-infantil-gamer.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Cama sencilla",
+    "price": 130000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español infantil y sábanas · Minecraft",
+  "category": "Infantil",
+  "description": "Diseño infantil disponible en edredón tipo español y en juego de sábanas.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-y-sabanas-infantiles-minecraft.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Edredón tipo español sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Juego de sábanas sencilla",
+    "price": 50000
+   }
+  ]
+ },
+ {
+  "name": "Sobrecama en algodón con flecos",
+  "category": "Tendidos importados",
+  "description": "Hermoso sobrecama en algodón con detalles de flecos. También lo puedes usar como pie de cama o en tus muebles.",
+  "sizes": "",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/sobrecama-en-algodon-con-flecos.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Verde menta",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-verde-menta.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Gris",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-gris.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Beige",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-beige.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Palo de rosa",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-palo-de-rosa.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Blanco",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-blanco.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Tendido importado luxury · Hojas beige",
+  "category": "Tendidos importados",
+  "description": "Tendido importado de diseño luxury, con tacto algodón.\nPregunta por los diseños y colores disponibles para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/tendido-importado-luxury-hojas-beige.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Juego de sábanas estampado · Palmas beige",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.\nEl diseño varía según la medida de tu cama.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-palmas-beige.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   },
+   {
+    "label": "Semidoble",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Florecitas azul",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-florecitas-azul.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   }
+  ]
+ },
+ {
+  "name": "Juegos de sábanas estampados · Varios diseños",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.\nVarios diseños disponibles.",
+  "sizes": "",
+  "price": 60000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juegos-de-sabanas-100-algodon-estampadas.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Fler",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-fler.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   },
+   {
+    "label": "Semidoble",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Dom",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-dom.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   },
+   {
+    "label": "Semidoble",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Joy",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-joy.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   },
+   {
+    "label": "Semidoble",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Hari",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 50000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-hari.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 50000
+   },
+   {
+    "label": "Semidoble",
+    "price": 60000
+   },
+   {
+    "label": "Doble",
+    "price": 60000
+   },
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Kebi",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-kebi.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Blom",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-blom.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Adar",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-adar.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Juego de sábanas estampado · Wila",
+  "category": "Juegos de sábanas",
+  "description": "Juego de sábanas estampadas en algodón, súper suaves y frescas.\nIncluye: 1 sábana plana, 1 forro ajustable y 2 fundas de almohada.",
+  "sizes": "",
+  "price": 70000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/juego-de-sabanas-en-algodon-wila.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Queen",
+    "price": 70000
+   }
+  ]
+ },
+ {
+  "name": "Edredón acolchado doble faz · Palm",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-palm.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Hary",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-hary.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Rumu",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-rumu.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Gala",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-gala.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Mitse",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-mitse.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Estrip",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-estrip.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Luwa",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-luwa.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Bloom",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-bloom.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Lyz",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-lyz.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Flores rosa",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-flores-rosa.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Hojas azul",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-hojas-azul.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Yolet",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-yolet.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Jadys",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-jadys.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Star",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-star.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Isis",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-isis.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Yaiz",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-yaiz.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Groen",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-groen.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Melyn",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-melyn.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Choco",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-choco.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Bird",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-bird.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Jan",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-jan.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Helen",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-helen.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Wool",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-wool.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Lulu",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-lulu.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Niky",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-niky.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Zack",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-zack.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Pocket",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-pocket.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Zafir",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-zafir.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Bey",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-bey.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Yesil",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-yesil.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Mara",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-mara.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Azu",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-azu.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Pinky",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-pinky.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Dalay",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-dalay.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Beky floral",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-beky-floral.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Lasy",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-lasy.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Pia",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-pia.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Serit",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-serit.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Kota",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-kota.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Mery",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-mery.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Kaky",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-kaky.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Tani",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-tani.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Bluy",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-bluy.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Syna",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-syna.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Mare",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-mare.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Zile",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-zile.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón acolchado doble faz · Beky",
+  "category": "Edredones acolchados",
+  "description": "Edredón acolchado doble faz.\nIncluye: 1 edredón doble faz, 2 fundas de almohada y 2 cojines rellenos.\nPregunta por el diseño disponible para la medida de tu cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/edredon-acolchado-doble-faz-beky.jpg",
+  "featured": true,
+  "variants": []
+ },
+ {
+  "name": "Set edredón tipo español + cojines + pie de cama navideño",
+  "category": "Navidad",
+  "description": "Edredón tipo español con cojines navideños y cobija como pie de cama. Una cama sutil con toques navideños.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-colcha-cojines-pie-de-cama-navideno.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Set edredón tipo español gris + cojines + pie de cama",
+  "category": "Edredones tipo español",
+  "description": "Cama elegante: edredón tipo español, cojines decorativos y cobija como pie de cama.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/set-colcha-gris-cojines-pie-de-cama.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón tipo español + pie de cama · Gris",
+  "category": "Edredones tipo español",
+  "description": "Combinación de edredón tipo español con pie de cama decorativo: comodidad y elegancia para tu habitación.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-pie-de-cama-gris.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón tipo español + pie de cama · Café",
+  "category": "Edredones tipo español",
+  "description": "Combinación de edredón tipo español con pie de cama decorativo: comodidad y elegancia para tu habitación.",
+  "sizes": "Sencilla, Semidoble, Doble 1.40x1.90, Queen 1.60x1.90, King",
+  "price": 0,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-pie-de-cama-cafe.jpg",
+  "featured": false,
+  "variants": []
+ },
+ {
+  "name": "Edredón tipo español · Beige bordada",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 140000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-beige-bordada.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Doble",
+    "price": 140000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Floral azul petróleo",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 140000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-floral-azul-petroleo.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Doble",
+    "price": 140000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Rayas pastel",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-rayas-pastel.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Florecitas rosa",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-florecitas-rosa.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Plumas azul",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-plumas-azul.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Rumu",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-rumu.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Gala",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-gala.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Palm",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-palm.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Bloom",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-bloom.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Hary",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-hary.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Lyz",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-lyz.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Jadys",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-jadys.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Yolet",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-yolet.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Isis",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-isis.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Choco",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-choco.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Melyn",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-melyn.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Blus",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-blus.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Zebra",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-zebra.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Sina",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-sina.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Adar",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-adar.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Print",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-print.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Klery",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-klery.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Lulu",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-lulu.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Helen",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-helen.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Niky",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-niky.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Towy",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-towy.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Wool",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-wool.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Zack",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-zack.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Jan",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-jan.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Zafir",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-zafir.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Bird",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-bird.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Syna",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-syna.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Bluy",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-bluy.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Mare",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-mare.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Pia",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-pia.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Beky",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-beky.jpg",
+  "featured": true,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Zile",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-zile.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Tani",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-tani.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Mery",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-mery.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Kota",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-kota.jpg",
+  "featured": false,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ },
+ {
+  "name": "Edredón tipo español · Serit",
+  "category": "Edredones tipo español",
+  "description": "Edredón tipo español doble faz.\nIncluye: 1 edredón doble faz y 2 fundas de almohada.\nPregunta por la disponibilidad para la medida de tu cama.",
+  "sizes": "",
+  "price": 130000,
+  "compare_price": 0,
+  "stock": 3,
+  "min_stock": 1,
+  "image": "/img/products/colcha-tipo-espanol-doble-faz-serit.jpg",
+  "featured": true,
+  "variants": [
+   {
+    "label": "Sencilla",
+    "price": 130000
+   },
+   {
+    "label": "Doble",
+    "price": 140000
+   },
+   {
+    "label": "Queen",
+    "price": 150000
+   },
+   {
+    "label": "King",
+    "price": 160000
+   }
+  ]
+ }
+]

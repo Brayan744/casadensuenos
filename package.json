@@ -1,0 +1,18 @@
+{
+  "name": "casadensuenos-tienda",
+  "version": "1.0.0",
+  "description": "Tienda online y panel administrativo de Casa de Sueños - Lencería para tu hogar",
+  "main": "server.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
