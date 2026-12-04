@@ -415,3 +415,15 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   #range { flex: 1 1 100%; }
   #range button { flex: 1; }
 }
+
+/* Reporte en imagen */
+.report-modal { width: min(100%, 520px); }
+.report-preview { background: #2a231c; border-radius: 18px; padding: 10px; max-height: 64vh; overflow: auto; }
+.report-preview img { width: 100%; border-radius: 10px; display: block; }
+.report-loading { color: #cdbfa8; text-align: center; padding: 80px 20px; font-size: 14px; }
+.report-modal .modal-foot .btn { flex: 1; }
+@media (max-width: 900px) {
+  .report-modal { width: 100%; }
+  .report-preview { max-height: 58vh; }
+  #view-ventas .head-actions .btn { flex: 1 1 auto; }
+}

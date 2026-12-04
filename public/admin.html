@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=11">
-  <link rel="stylesheet" href="/css/admin.css?v=11">
+  <link rel="stylesheet" href="/css/base.css?v=12">
+  <link rel="stylesheet" href="/css/admin.css?v=12">
 </head>
 <body class="admin">
 
@@ -181,6 +181,7 @@
         <header class="page-head">
           <div><span class="eyebrow">Historial</span><h1 class="serif">Ventas</h1></div>
           <div class="head-actions">
+            <button class="btn btn-dark" id="reportBtn"><span data-icon="receipt"></span><span id="reportBtnText">Reporte del día</span></button>
             <button class="btn" id="exportCsv"><span data-icon="download"></span>Exportar CSV</button>
             <button class="btn btn-gold" data-go="venta"><span data-icon="plus"></span>Nueva venta</button>
           </div>
@@ -264,6 +265,18 @@
     </form>
   </div>
 
+  <!-- Modal reporte en imagen -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal report-modal">
+      <div class="modal-head"><h3 id="reportTitle">Reporte del día</h3><button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Cerrar"><span data-icon="x"></span></button></div>
+      <div class="modal-body"><div class="report-preview" id="reportPreview"><div class="report-loading">Generando reporte…</div></div></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-wa hidden" id="reportShare"><span data-icon="whatsapp"></span>Compartir</button>
+        <button type="button" class="btn btn-gold" id="reportDownload"><span data-icon="download"></span>Descargar imagen</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal editar precio rápido (punto de venta) -->
   <div class="modal-backdrop" id="quickPriceModal">
     <form class="modal" id="quickPriceForm" style="width:min(100%,460px)">
@@ -287,6 +300,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=11"></script>
+  <script type="module" src="/js/admin.js?v=12"></script>
 </body>
 </html>

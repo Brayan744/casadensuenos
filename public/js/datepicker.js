@@ -1,5 +1,5 @@
 // Calendario y navegador de días con el diseño de CasaDensueños (reemplaza al calendario nativo del navegador)
-import { icon } from './common.js?v=11';
+import { icon } from './common.js?v=12';
 
 const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const MONTHS_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];

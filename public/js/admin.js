@@ -1,5 +1,6 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=11';
-import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=11';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=12';
+import { buildReport } from './report.js?v=12';
+import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=12';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -599,6 +600,7 @@ const salesNav = createDayNav($('#salesNav'), {
 });
 function setMode(m) {
   salesMode = m;
+  $('#reportBtnText').textContent = { day: 'Reporte del día', week: 'Reporte de la semana', month: 'Reporte del mes', all: 'Reporte general' }[m];
   $$('#range button').forEach(b => b.classList.toggle('active', b.dataset.r === m));
   $('#salesNav').classList.toggle('hidden', m === 'all');
   [salesFrom, salesTo] = periodOf(salesNav.value);
@@ -651,6 +653,51 @@ $('#salesList').addEventListener('click', async e => {
   const row = e.target.closest('[data-sale]');
   if (row) $(`[data-items="${row.dataset.sale}"]`).classList.toggle('hidden');
 });
+// ── Reporte en imagen (tiquete) ──
+let reportBlob = null, reportName = '';
+const WEEKDAY = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+$('#reportBtn').addEventListener('click', async () => {
+  const m = salesMode, v = salesNav.value;
+  const [from, to] = periodOf(v);
+  const pv = parts(v);
+  const info = {
+    day: { title: 'Reporte de ventas del día', dateMain: `${cap(WEEKDAY[pv.dow])} ${pv.d} de ${MONTH_NAMES[pv.m]}`, dateTop: v === today() ? `Hoy · ${pv.y}` : String(pv.y) },
+    week: { title: 'Reporte de ventas semanal', dateMain: periodLabel(v).main, dateTop: `Semana · ${pv.y}` },
+    month: { title: 'Reporte de ventas mensual', dateMain: cap(MONTH_NAMES[pv.m]), dateTop: String(pv.y) },
+    all: { title: 'Reporte general de ventas', dateMain: 'Todas las ventas', dateTop: 'Histórico completo' },
+  }[m];
+  $('#reportTitle').textContent = $('#reportBtnText').textContent;
+  $('#reportPreview').innerHTML = '<div class="report-loading">Generando reporte…</div>';
+  $('#reportShare').classList.add('hidden');
+  reportBlob = null;
+  openModal($('#reportModal'));
+  try {
+    const q = new URLSearchParams(); if (from) q.set('from', from); if (to) q.set('to', to);
+    const r = await call(`/api/admin/sales?${q}`);
+    const canvas = await buildReport({ ...info, sales: r.sales, generatedAt: new Date() });
+    reportBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+    reportName = `reporte-ventas-casadensuenos-${m === 'all' ? 'general' : from + (to !== from ? '_' + to : '')}.png`;
+    const url = URL.createObjectURL(reportBlob);
+    $('#reportPreview').innerHTML = `<img src="${url}" alt="Reporte de ventas">`;
+    const file = new File([reportBlob], reportName, { type: 'image/png' });
+    if (navigator.canShare?.({ files: [file] })) $('#reportShare').classList.remove('hidden');
+  } catch (e) {
+    $('#reportPreview').innerHTML = `<div class="report-loading">No se pudo generar el reporte: ${esc(e.message)}</div>`;
+  }
+});
+$('#reportDownload').addEventListener('click', () => {
+  if (!reportBlob) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(reportBlob); a.download = reportName;
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Reporte descargado');
+});
+$('#reportShare').addEventListener('click', async () => {
+  if (!reportBlob) return;
+  try { await navigator.share({ files: [new File([reportBlob], reportName, { type: 'image/png' })], title: $('#reportTitle').textContent }); }
+  catch { /* cancelado */ }
+});
+
 $('#exportCsv').addEventListener('click', () => {
   if (!lastSales.length) return toast('No hay ventas para exportar', 'err');
   const rows = [['Venta', 'Fecha', 'Hora', 'Cliente', 'Método de pago', 'Producto', 'Cantidad', 'Precio unitario', 'Subtotal', 'Descuento venta', 'Total venta', 'Nota']];
