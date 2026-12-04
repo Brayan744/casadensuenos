@@ -1,4 +1,5 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=10';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=11';
+import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=11';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -405,8 +406,11 @@ $('#pfDelete').addEventListener('click', async () => {
 });
 
 // ───────────────── Punto de venta ─────────────────
+const saleDayNav = createDayNav($('#saleDayNav'), {
+  value: today(),
+  label: v => ({ top: v === today() ? 'Venta de hoy' : 'Registrar con fecha', main: v === today() ? longDay(v) : `${relativeDay(v)}, ${longDay(v)}` }),
+});
 function renderPos() {
-  if (!$('#saleDay').value) $('#saleDay').value = today();
   const q = $('#posQ').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const cat = posCat;
   const list = products.filter(p => {
@@ -552,12 +556,12 @@ $('#saleSave').addEventListener('click', async () => {
     await call('/api/admin/sales', { method: 'POST', body: {
       items: items.map(i => ({ product_id: i.product_id, name: i.name, unit_price: i.unit_price, quantity: i.quantity })),
       payment_method: $('#saleMethod').value, customer: $('#saleCustomer').value, notes: $('#saleNotes').value,
-      discount: t.discount, day: $('#saleDay').value,
+      discount: t.discount, day: saleDayNav.value,
     } });
     toast(`Venta registrada por ${money(t.total)}`);
     cart.clear();
     ['#saleCustomer', '#saleNotes', '#saleDiscount'].forEach(s => $(s).value = '');
-    $('#saleDay').value = today();
+    saleDayNav.set(today(), false);
     await loadProducts();
     renderPos();
   } catch (err) { toast(err.message, 'err'); }
@@ -566,22 +570,48 @@ $('#saleSave').addEventListener('click', async () => {
 
 // ───────────────── Historial de ventas ─────────────────
 let lastSales = [];
-function setRange(r) {
-  const t = today();
-  const map = { today: [t, t], 7: [addDays(t, -6), t], 30: [addDays(t, -29), t], month: [t.slice(0, 8) + '01', t], all: ['', ''] };
-  [$('#fromDay').value, $('#toDay').value] = map[r];
-  $$('#range button').forEach(b => b.classList.toggle('active', b.dataset.r === String(r)));
+let salesMode = 'day';
+let salesFrom = today(), salesTo = today();
+const cap = t => t[0].toUpperCase() + t.slice(1);
+function periodOf(v, mode = salesMode) {
+  if (mode === 'day') return [v, v];
+  if (mode === 'week') { const a = weekStart(v); return [a, addD(a, 6)]; }
+  if (mode === 'month') return [monthStart(v), monthEnd(v)];
+  return ['', ''];
 }
-setRange('month');
-$('#range').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; setRange(b.dataset.r); loadSales(); });
-['#fromDay', '#toDay'].forEach(s => $(s).addEventListener('change', () => { $$('#range button').forEach(b => b.classList.remove('active')); loadSales(); }));
+function periodLabel(v) {
+  if (salesMode === 'day') return { top: relativeDay(v), main: longDay(v) };
+  if (salesMode === 'week') {
+    const [a, b] = periodOf(v), pa = parts(a), pb = parts(b);
+    const thisWeek = a === weekStart(today());
+    return { top: thisWeek ? 'Esta semana' : 'Semana', main: pa.m === pb.m ? `${pa.d} – ${pb.d} ${MONTH_SHORT[pb.m]}` : `${pa.d} ${MONTH_SHORT[pa.m]} – ${pb.d} ${MONTH_SHORT[pb.m]}` };
+  }
+  const p = parts(v);
+  return { top: monthStart(v) === monthStart(today()) ? 'Este mes' : String(p.y), main: cap(MONTH_NAMES[p.m]) + (monthStart(v) === monthStart(today()) ? ` ${p.y}` : '') };
+}
+const salesNav = createDayNav($('#salesNav'), {
+  value: today(),
+  label: periodLabel,
+  step: (v, dir) => salesMode === 'week' ? addD(v, 7 * dir) : salesMode === 'month' ? addMonths(v, dir) : addD(v, dir),
+  canNext: v => periodOf(v)[1] < today(),
+  range: v => periodOf(v),
+  onChange: v => { [salesFrom, salesTo] = periodOf(v); loadSales(); },
+});
+function setMode(m) {
+  salesMode = m;
+  $$('#range button').forEach(b => b.classList.toggle('active', b.dataset.r === m));
+  $('#salesNav').classList.toggle('hidden', m === 'all');
+  [salesFrom, salesTo] = periodOf(salesNav.value);
+  salesNav.refresh();
+}
+$('#range').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; setMode(b.dataset.r); loadSales(); });
 $('#salesMethod').addEventListener('change', loadSales);
 $('#salesQ').addEventListener('input', debounce(loadSales, 300));
 
 async function loadSales() {
   const p = new URLSearchParams();
-  if ($('#fromDay').value) p.set('from', $('#fromDay').value);
-  if ($('#toDay').value) p.set('to', $('#toDay').value);
+  if (salesFrom) p.set('from', salesFrom);
+  if (salesTo) p.set('to', salesTo);
   if ($('#salesMethod').value) p.set('method', $('#salesMethod').value);
   if ($('#salesQ').value.trim()) p.set('q', $('#salesQ').value.trim());
   let r;
@@ -628,7 +658,7 @@ $('#exportCsv').addEventListener('click', () => {
   const csv = '﻿' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = `ventas-casadensuenos-${$('#fromDay').value || 'todo'}-${$('#toDay').value || today()}.csv`;
+  a.download = `ventas-casadensuenos-${salesFrom || 'todo'}${salesTo && salesTo !== salesFrom ? '-' + salesTo : ''}.csv`;
   a.click();
 });
 

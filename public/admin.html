@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=10">
-  <link rel="stylesheet" href="/css/admin.css?v=10">
+  <link rel="stylesheet" href="/css/base.css?v=11">
+  <link rel="stylesheet" href="/css/admin.css?v=11">
 </head>
 <body class="admin">
 
@@ -155,13 +155,11 @@
             <div class="cart-head"><h3 class="serif">Venta actual</h3><button class="btn btn-sm btn-ghost" id="cartClear">Vaciar</button></div>
             <div class="cart-items" id="cartItems"></div>
             <div class="cart-form">
-              <div class="row2">
-                <div class="field"><label class="label" for="saleMethod">Método de pago</label>
-                  <select class="select" id="saleMethod">
-                    <option>Efectivo</option><option>Transferencia</option><option>Nequi</option><option>Daviplata</option><option>Tarjeta</option><option>Crédito / fiado</option>
-                  </select></div>
-                <div class="field"><label class="label" for="saleDay">Fecha</label><input class="input" id="saleDay" type="date"></div>
-              </div>
+              <div class="field"><span class="label">Fecha de la venta</span><div id="saleDayNav"></div></div>
+              <div class="field"><label class="label" for="saleMethod">Método de pago</label>
+                <select class="select" id="saleMethod">
+                  <option>Efectivo</option><option>Transferencia</option><option>Nequi</option><option>Daviplata</option><option>Tarjeta</option><option>Crédito / fiado</option>
+                </select></div>
               <div class="field"><label class="label" for="saleCustomer">Cliente <span class="muted">(opcional)</span></label><input class="input" id="saleCustomer" placeholder="Nombre o teléfono"></div>
               <div class="row2">
                 <div class="field"><label class="label" for="saleDiscount">Descuento</label><input class="input" id="saleDiscount" inputmode="numeric" placeholder="$0"></div>
@@ -189,10 +187,9 @@
         </header>
         <div class="card toolbar">
           <div class="seg" id="range">
-            <button data-r="today">Hoy</button><button data-r="7">7 días</button><button data-r="month" class="active">Este mes</button><button data-r="30">30 días</button><button data-r="all">Todo</button>
+            <button data-r="day" class="active">Día</button><button data-r="week">Semana</button><button data-r="month">Mes</button><button data-r="all">Todo</button>
           </div>
-          <input class="input" type="date" id="fromDay" title="Desde">
-          <input class="input" type="date" id="toDay" title="Hasta">
+          <div id="salesNav"></div>
           <select class="select" id="salesMethod"><option value="">Todos los pagos</option><option>Efectivo</option><option>Transferencia</option><option>Nequi</option><option>Daviplata</option><option>Tarjeta</option><option>Crédito / fiado</option></select>
           <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="salesQ" type="search" placeholder="Buscar cliente o producto…"></div>
         </div>
@@ -290,6 +287,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=10"></script>
+  <script type="module" src="/js/admin.js?v=11"></script>
 </body>
 </html>
