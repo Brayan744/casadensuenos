@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=9">
-  <link rel="stylesheet" href="/css/admin.css?v=9">
+  <link rel="stylesheet" href="/css/base.css?v=10">
+  <link rel="stylesheet" href="/css/admin.css?v=10">
 </head>
 <body class="admin">
 
@@ -148,6 +148,7 @@
               <span class="cat-panel-title"><span data-icon="tag"></span>Categorías</span>
               <div class="cat-pills" id="posCats"></div>
             </div>
+            <p class="pos-hint"><span data-icon="edit"></span><span class="hint-pc">Clic derecho sobre un producto para editar su precio.</span><span class="hint-touch">Mantén presionado un producto para editar su precio.</span></p>
             <div class="pos-grid" id="posGrid"></div>
           </div>
           <aside class="card cart">
@@ -266,6 +267,21 @@
     </form>
   </div>
 
+  <!-- Modal editar precio rápido (punto de venta) -->
+  <div class="modal-backdrop" id="quickPriceModal">
+    <form class="modal" id="quickPriceForm" style="width:min(100%,460px)">
+      <div class="modal-head"><h3>Editar precio</h3><button type="button" class="btn btn-icon btn-ghost" data-close aria-label="Cerrar"><span data-icon="x"></span></button></div>
+      <div class="modal-body">
+        <div class="qp-prod"><img id="qpImg" alt=""><div><strong id="qpName"></strong><small id="qpCat" class="muted"></small></div></div>
+        <div id="qpFields"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-gold" id="qpSave"><span data-icon="check"></span>Guardar precio</button>
+      </div>
+    </form>
+  </div>
+
   <!-- Modal elegir medida (punto de venta) -->
   <div class="modal-backdrop" id="variantModal">
     <div class="modal" style="width:min(100%,460px)">
@@ -274,6 +290,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=9"></script>
+  <script type="module" src="/js/admin.js?v=10"></script>
 </body>
 </html>

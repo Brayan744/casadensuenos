@@ -1,4 +1,4 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=9';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=10';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -425,8 +425,59 @@ function renderPos() {
   renderCart();
 }
 $('#posQ').addEventListener('input', debounce(renderPos, 180));
+// ── Editar precio rápido: clic derecho (PC) o mantener presionado (celular) ──
+let qpProduct = null;
+function openQuickPrice(p) {
+  qpProduct = p;
+  $('#qpImg').src = p.image || PLACEHOLDER;
+  $('#qpName').textContent = p.name;
+  $('#qpCat').textContent = p.category;
+  const vs = p.variants || [];
+  $('#qpFields').innerHTML = vs.length
+    ? `<span class="label">Precio por medida</span><div class="qp-list">${vs.map((v, i) => `<label class="qp-row"><span>${esc(v.label)}</span><input class="input money" data-qv="${i}" inputmode="numeric" value="${v.price ? money(v.price) : ''}" placeholder="$ precio"></label>`).join('')}</div>`
+    : `<label class="label" for="qpPrice">Precio de venta</label><input class="input money qp-single" id="qpPrice" inputmode="numeric" value="${p.price ? money(p.price) : ''}" placeholder="$ precio">`;
+  openModal($('#quickPriceModal'));
+  setTimeout(() => { const f = $('#qpFields input'); f?.focus(); f?.select(); }, 120);
+}
+$('#quickPriceForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = qpProduct; if (!p) return;
+  const patch = (p.variants || []).length
+    ? { variants: p.variants.map((v, i) => ({ label: v.label, price: parseMoney($(`[data-qv="${i}"]`).value) })) }
+    : { price: parseMoney($('#qpPrice').value) };
+  $('#qpSave').disabled = true;
+  try {
+    const upd = await saveProduct(p, patch);
+    // Actualiza el precio de ese producto si ya está en la venta actual
+    for (const [k, it] of cart) {
+      if (it.product_id !== upd.id) continue;
+      const label = k.includes('|') ? k.split('|').slice(1).join('|') : null;
+      const v = label ? (upd.variants || []).find(x => x.label === label) : null;
+      it.unit_price = label ? (v ? v.price : it.unit_price) : upd.price;
+    }
+    closeModal($('#quickPriceModal'));
+    toast('Precio actualizado');
+    renderPos();
+  } catch (err) { toast(err.message, 'err'); }
+  finally { $('#qpSave').disabled = false; }
+});
+$('#posGrid').addEventListener('contextmenu', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  e.preventDefault();
+  openQuickPrice(products.find(x => x.id === Number(b.dataset.add)));
+});
+// Mantener presionado en celular (iPhone no tiene clic derecho)
+let lpTimer = null, lpFired = false;
+$('#posGrid').addEventListener('touchstart', e => {
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  lpFired = false;
+  lpTimer = setTimeout(() => { lpFired = true; navigator.vibrate?.(30); openQuickPrice(products.find(x => x.id === Number(b.dataset.add))); }, 550);
+}, { passive: true });
+['touchend', 'touchmove', 'touchcancel'].forEach(ev => $('#posGrid').addEventListener(ev, () => clearTimeout(lpTimer), { passive: true }));
+
 $('#posGrid').addEventListener('click', e => {
   const b = e.target.closest('[data-add]'); if (!b) return;
+  if (lpFired) { lpFired = false; return; }
   const p = products.find(x => x.id === Number(b.dataset.add));
   if ((p.variants || []).length) return chooseVariant(p);
   warnStock(p); addToCart(p); renderPos();
