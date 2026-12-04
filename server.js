@@ -14,7 +14,10 @@ const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 const ADMIN_USER = process.env.ADMIN_USER || 'admin';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'casadensuenos2026';
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.createHash('sha256').update('cds-' + ADMIN_PASSWORD).digest('hex');
-const SESSION_HOURS = 12;
+// La sesión dura 400 días (máximo que permiten los navegadores) y se renueva sola cada vez que se abre el panel.
+// Se cierra automáticamente en todos los dispositivos cuando cambias ADMIN_USER o ADMIN_PASSWORD.
+const SESSION_DAYS = 400;
+const CRED_FP = crypto.createHash('sha256').update(`${ADMIN_USER}:${ADMIN_PASSWORD}`).digest('hex').slice(0, 16);
 const TZ_OFFSET_HOURS = -5; // Colombia (sin horario de verano)
 
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
@@ -128,7 +131,7 @@ function verify(token) {
   if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
   try {
     const p = JSON.parse(Buffer.from(body, 'base64url').toString());
-    return p.exp > Date.now() ? p : null;
+    return p.exp > Date.now() && p.fp === CRED_FP ? p : null;
   } catch { return null; }
 }
 function cookies(req) {
@@ -144,6 +147,12 @@ const safeEq = (a, b) => {
   const hb = crypto.createHash('sha256').update(String(b)).digest();
   return crypto.timingSafeEqual(ha, hb);
 };
+
+function setSession(req, res) {
+  const token = sign({ u: ADMIN_USER, fp: CRED_FP, exp: Date.now() + SESSION_DAYS * 86400e3 });
+  const secure = req.secure ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `cds_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}${secure}`);
+}
 
 // Límite simple de intentos de login
 const attempts = new Map();
@@ -204,9 +213,7 @@ app.post('/api/login', (req, res) => {
   const { username = '', password = '' } = req.body || {};
   if (safeEq(username, ADMIN_USER) && safeEq(password, ADMIN_PASSWORD)) {
     attempts.delete(ip);
-    const token = sign({ u: ADMIN_USER, exp: Date.now() + SESSION_HOURS * 3600e3 });
-    const secure = req.secure ? '; Secure' : '';
-    res.setHeader('Set-Cookie', `cds_session=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${SESSION_HOURS * 3600}${secure}`);
+    setSession(req, res);
     return res.json({ ok: true, user: ADMIN_USER });
   }
   a.n++; attempts.set(ip, a);
@@ -216,7 +223,7 @@ app.post('/api/logout', (req, res) => {
   res.setHeader('Set-Cookie', 'cds_session=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0');
   res.json({ ok: true });
 });
-app.get('/api/me', requireAdmin, (req, res) => res.json({ user: req.user }));
+app.get('/api/me', requireAdmin, (req, res) => { setSession(req, res); res.json({ user: req.user }); });
 
 // ── Admin: productos ──
 const admin = express.Router();
@@ -387,6 +394,41 @@ app.use(express.static(path.join(__dirname, 'public'), {
     else res.setHeader('Cache-Control', 'public, max-age=86400');
   },
 }));
+// ── App instalable del panel (solo /admin) ──
+app.get('/admin.webmanifest', (req, res) => {
+  res.type('application/manifest+json').setHeader('Cache-Control', 'no-cache');
+  res.send(JSON.stringify({
+    id: '/admin',
+    name: 'CasaDensueños · Admin',
+    short_name: 'CDS Admin',
+    description: 'Inventario y ventas de CasaDensueños',
+    start_url: '/admin#venta',
+    scope: '/admin',
+    display: 'standalone',
+    orientation: 'portrait',
+    background_color: '#2a231c',
+    theme_color: '#2a231c',
+    lang: 'es',
+    icons: [
+      { src: '/img/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/img/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    ],
+  }));
+});
+app.get('/admin-sw.js', (req, res) => {
+  res.type('application/javascript').setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Service-Worker-Allowed', '/admin');
+  res.send(`// Service worker del panel: red primero, y una pantalla amable si no hay internet
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  if (e.request.mode !== 'navigate') return;
+  e.respondWith(fetch(e.request).catch(() => new Response(
+    '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:sans-serif;background:#2a231c;color:#f3e9cf;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><div><h2>Sin conexión</h2><p>Revisa tu internet y vuelve a intentar.</p><button onclick="location.reload()" style="padding:12px 22px;border-radius:99px;border:0;background:#c9a24c;color:#fff;font-size:16px">Reintentar</button></div>',
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+});`);
+});
 app.get('/admin*', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(__dirname, 'public', 'admin.html')); });
 
 // Página para compartir un producto: WhatsApp/Facebook leen estas etiquetas y muestran la foto

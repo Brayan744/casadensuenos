@@ -1,4 +1,4 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=8';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=9';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -58,6 +58,7 @@ function route() {
   VIEWS.forEach(x => $(`#view-${x}`).classList.toggle('hidden', x !== v));
   $$('[data-view]').forEach(a => a.classList.toggle('active', a.dataset.view === v));
   window.scrollTo({ top: 0 });
+  updateCartBar();
   ({ resumen: loadStats, inventario: renderInventory, venta: renderPos, ventas: loadSales })[v]();
 }
 addEventListener('hashchange', () => { if (!$('#app').classList.contains('hidden')) route(); });
@@ -470,6 +471,7 @@ function renderCart() {
   $('#cartDiscount').textContent = t.discount ? '−' + money(t.discount) : money(0);
   $('#cartTotal').textContent = money(t.total);
   $('#saleSave').disabled = !items.length;
+  updateCartBar();
 }
 $('#cartItems').addEventListener('click', e => {
   const row = e.target.closest('.ci'); if (!row) return;
@@ -578,5 +580,40 @@ $('#exportCsv').addEventListener('click', () => {
   a.download = `ventas-casadensuenos-${$('#fromDay').value || 'todo'}-${$('#toDay').value || today()}.csv`;
   a.click();
 });
+
+// ── Barra flotante de la venta (celular) ──
+function updateCartBar() {
+  const items = [...cart.values()];
+  const units = items.reduce((s, i) => s + i.quantity, 0);
+  const show = !$('#view-venta').classList.contains('hidden');
+  $('#cartBar').classList.toggle('hidden', !(show && units > 0));
+  $('#cbCount').textContent = units;
+  $('#cbTotal').textContent = money(totals().total);
+}
+$('#cbGo').addEventListener('click', () => $('.cart').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
+// ── Instalar como app ──
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }).catch(() => {});
+let installPrompt = null;
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const dismissed = () => { try { return localStorage.getItem('cds_install_dismissed') === '1'; } catch { return false; } };
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); installPrompt = e;
+  if (!standalone && !dismissed()) $('#installBanner').classList.remove('hidden');
+});
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+if (isIOS && !standalone && !dismissed()) {
+  $('#installText').textContent = 'En Safari toca Compartir (□↑) y luego “Agregar a inicio”.';
+  $('#installBtn').classList.add('hidden');
+  $('#installBanner').classList.remove('hidden');
+}
+$('#installBtn').addEventListener('click', async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => {});
+  installPrompt = null; $('#installBanner').classList.add('hidden');
+});
+$('#installClose').addEventListener('click', () => { $('#installBanner').classList.add('hidden'); try { localStorage.setItem('cds_install_dismissed', '1'); } catch { /* */ } });
+addEventListener('appinstalled', () => $('#installBanner').classList.add('hidden'));
 
 boot();

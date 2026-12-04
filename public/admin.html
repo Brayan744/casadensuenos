@@ -7,11 +7,17 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2a231c">
   <link rel="icon" href="/img/favicon.png">
+  <link rel="manifest" href="/admin.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CDS Admin">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=8">
-  <link rel="stylesheet" href="/css/admin.css?v=8">
+  <link rel="stylesheet" href="/css/base.css?v=9">
+  <link rel="stylesheet" href="/css/admin.css?v=9">
 </head>
 <body class="admin">
 
@@ -57,6 +63,12 @@
     </aside>
 
     <main class="main">
+      <div class="install-banner hidden" id="installBanner">
+        <img src="/img/icon-192.png" alt="">
+        <div class="ib-text"><strong>Instala el panel en tu celular</strong><span id="installText">Ábrelo como una app, sin volver a escribir la clave.</span></div>
+        <button class="btn btn-gold btn-sm" id="installBtn">Instalar</button>
+        <button class="ib-close" id="installClose" aria-label="Cerrar"><span data-icon="x"></span></button>
+      </div>
       <!-- RESUMEN -->
       <section class="view" id="view-resumen">
         <header class="page-head">
@@ -130,7 +142,7 @@
         <div class="pos">
           <div class="pos-left">
             <div class="card toolbar">
-              <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="posQ" type="search" placeholder="Busca el producto vendido por nombre o código…"></div>
+              <div class="input-icon grow"><span data-icon="search"></span><input class="input" id="posQ" type="search" placeholder="Buscar producto o código…"></div>
             </div>
             <div class="cat-panel">
               <span class="cat-panel-title"><span data-icon="tag"></span>Categorías</span>
@@ -188,6 +200,10 @@
       </section>
     </main>
 
+    <div class="cart-bar hidden" id="cartBar">
+      <div class="cb-info"><span class="cb-count" id="cbCount">0</span><div><small>Venta actual</small><strong id="cbTotal">$0</strong></div></div>
+      <button class="btn btn-gold" id="cbGo">Ver venta <span data-icon="arrowRight"></span></button>
+    </div>
     <nav class="bottom-nav" id="bottomNav">
       <a href="#resumen" data-view="resumen"><span data-icon="chart"></span>Resumen</a>
       <a href="#inventario" data-view="inventario"><span data-icon="box"></span>Inventario</a>
@@ -258,6 +274,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=8"></script>
+  <script type="module" src="/js/admin.js?v=9"></script>
 </body>
 </html>
