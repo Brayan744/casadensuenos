@@ -694,8 +694,9 @@ $('#reportDownload').addEventListener('click', () => {
 });
 $('#reportShare').addEventListener('click', async () => {
   if (!reportBlob) return;
-  try { await navigator.share({ files: [new File([reportBlob], reportName, { type: 'image/png' })], title: $('#reportTitle').textContent }); }
-  catch { /* cancelado */ }
+  // Abre el menú de compartir del celular con la imagen adjunta (ahí se elige WhatsApp)
+  try { await navigator.share({ files: [new File([reportBlob], reportName, { type: 'image/png' })] }); }
+  catch (e) { if (e?.name !== 'AbortError') toast('No se pudo compartir. Descarga la imagen y envíala por WhatsApp.', 'err'); }
 });
 
 $('#exportCsv').addEventListener('click', () => {
