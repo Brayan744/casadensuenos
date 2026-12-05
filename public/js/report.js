@@ -52,7 +52,6 @@ export async function buildReport(data) {
   const total = sales.reduce((s, v) => s + v.total, 0);
   const units = sales.reduce((s, v) => s + v.items_count, 0);
   const discount = sales.reduce((s, v) => s + (v.discount || 0), 0);
-  const avg = sales.length ? Math.round(total / sales.length) : 0;
   const methods = {};
   for (const s of sales) { const m = methods[s.payment_method] ||= { total: 0, count: 0 }; m.total += s.total; m.count++; }
   const methodList = Object.entries(methods).sort((a, b) => b[1].total - a[1].total);
@@ -119,8 +118,8 @@ export async function buildReport(data) {
     y += boxH + 34;
 
     // ── Indicadores ──
-    const stats = [['Ventas', String(sales.length)], ['Unidades', String(units)], ['Ticket prom.', money(avg)]];
-    const gap = 20, sw = (TW - gap * 2) / 3, sh = 150;
+    const stats = [['Ventas', String(sales.length)], ['Unidades vendidas', String(units)]];
+    const gap = 20, sw = (TW - gap) / 2, sh = 150;
     stats.forEach(([k, v], i) => {
       const x = TX + i * (sw + gap);
       if (draw) { ctx.fillStyle = C.gold05; roundRect(ctx, x, y, sw, sh, 26); ctx.fill(); ctx.strokeStyle = C.gold1; ctx.lineWidth = 2; ctx.stroke(); }
@@ -157,8 +156,9 @@ export async function buildReport(data) {
     }
     sales.forEach((s, idx) => {
       // encabezado de la venta
-      T(`#${s.id}`, TX, y, `600 30px ${SANS}`, C.gold7);
-      ctx.font = `600 30px ${SANS}`; const idw = ctx.measureText(`#${s.id}`).width;
+      const num = `${idx + 1}.`;
+      T(num, TX, y, `600 30px ${SANS}`, C.gold7);
+      ctx.font = `600 30px ${SANS}`; const idw = ctx.measureText(num).width;
       T(`${time(s.created_at)} · ${s.customer || 'Mostrador'}`, TX + idw + 16, y, `500 28px ${SANS}`, C.ink2);
       T(money(s.total), W - TX, y, `700 34px ${SANS}`, C.ink, 'right');
       y += 40;

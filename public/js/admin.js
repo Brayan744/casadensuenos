@@ -1,5 +1,5 @@
 import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=12';
-import { buildReport } from './report.js?v=12';
+import { buildReport } from './report.js?v=13';
 import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=12';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
