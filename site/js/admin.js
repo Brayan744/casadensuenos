@@ -1,6 +1,6 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=16';
-import { buildReport } from './report.js?v=16';
-import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=16';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=17';
+import { buildReport } from './report.js?v=17';
+import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=17';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -768,7 +768,7 @@ function updateCartBar() {
 $('#cbGo').addEventListener('click', () => $('.cart').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 
 // ── Instalar como app ──
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/admin-sw.js', { scope: '/admin' }).catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js').catch(() => {});
 let installPrompt = null;
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const dismissed = () => { try { return localStorage.getItem('cds_install_dismissed') === '1'; } catch { return false; } };

@@ -1,3 +1,4 @@
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 // Utilidades compartidas
 export const STORE = {
   name: 'CasaDensueños',
@@ -17,21 +18,118 @@ export const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeo
 export const parseMoney = v => Number(String(v ?? '').replace(/[^\d]/g, '')) || 0;
 export const waLink = text => `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(text)}`;
 
-export async function api(url, opts = {}) {
-  const res = await fetch(url, {
-    method: opts.method || 'GET',
-    headers: opts.body ? { 'Content-Type': 'application/json' } : {},
-    body: opts.body ? JSON.stringify(opts.body) : undefined,
-    credentials: 'same-origin',
-  });
-  let data = null;
-  try { data = await res.json(); } catch { /* vacío */ }
-  if (!res.ok) {
-    const err = new Error(data?.error || `Error ${res.status}`);
-    err.status = res.status;
-    throw err;
-  }
+// ── Datos: Supabase (reemplaza al servidor) ──
+export const SUPABASE_URL = 'https://epfigwfajmxidbipyvrr.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4_Fr7tnGJ2DLOgo3EOus5A_rOaFkp_o';
+export const sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'cds_auth' } });
+
+const fail = (msg, status = 400) => { const e = new Error(msg); e.status = status; throw e; };
+const norm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const int = v => { const n = Math.round(Number(String(v ?? '').replace(/[^\d.-]/g, ''))); return Number.isFinite(n) ? n : 0; };
+const str = (v, max = 2000) => String(v ?? '').trim().slice(0, max);
+async function rpc(fn, args) {
+  const { data, error } = await sb.rpc(fn, args);
+  if (error) fail(/autorizado|JWT|permission/i.test(error.message) ? 'Sesión no válida. Inicia sesión de nuevo.' : error.message, /autorizado|JWT|permission/i.test(error.message) ? 401 : 400);
   return data;
+}
+let storeCache = null;
+const storeProducts = async () => (storeCache ||= rpc('store_products'));
+
+function productRow(b) {
+  const variants = (Array.isArray(b.variants) ? b.variants : []).map(x => ({ label: str(x?.label, 60), price: Math.max(0, int(x?.price)) })).filter(x => x.label).slice(0, 20);
+  const priced = variants.filter(v => v.price > 0).map(v => v.price);
+  return {
+    name: str(b.name, 160), category: str(b.category, 60) || 'Otros', description: str(b.description, 3000),
+    price: priced.length ? Math.min(...priced) : Math.max(0, int(b.price)), compare_price: Math.max(0, int(b.compare_price)), cost: Math.max(0, int(b.cost)),
+    stock: int(b.stock), min_stock: b.min_stock === undefined || b.min_stock === '' ? 2 : Math.max(0, int(b.min_stock)), sku: str(b.sku, 60), sizes: str(b.sizes, 200),
+    image: str(b.image, 500), featured: !!b.featured && b.featured !== '0', active: !(b.active === false || b.active === 0), variants, updated_at: new Date().toISOString(),
+  };
+}
+const asRow = p => p && ({ ...p, featured: p.featured ? 1 : 0, active: p.active ? 1 : 0, ...(p.available !== undefined ? { available: p.available ? 1 : 0 } : {}) });
+async function table(q) { const { data, error } = await q; if (error) fail(error.message, error.code === '42501' ? 401 : 400); return data; }
+
+// Misma interfaz que tenía el servidor: api('/api/...', { method, body })
+export async function api(url, opts = {}) {
+  const u = new URL(url, location.href);
+  const path = u.pathname.replace(/^.*?\/api\//, '/api/');
+  const q = Object.fromEntries(u.searchParams);
+  const method = (opts.method || 'GET').toUpperCase();
+  const body = opts.body || {};
+  let m;
+
+  // Público
+  if (path === '/api/products' && method === 'GET') {
+    let list = (await storeProducts()).map(asRow);
+    if (q.category) list = list.filter(p => p.category === q.category);
+    if (q.min) list = list.filter(p => p.price >= int(q.min));
+    if (q.max) list = list.filter(p => p.price <= int(q.max));
+    const words = norm(q.q).split(/\s+/).filter(Boolean);
+    if (words.length) list = list.filter(r => { const h = norm(`${r.name} ${r.category} ${r.description} ${r.sizes} ${JSON.stringify(r.variants)}`); return words.every(w => h.includes(w)); });
+    const by = {
+      new: (a, b) => b.id - a.id,
+      price_asc: (a, b) => (a.price === 0) - (b.price === 0) || a.price - b.price,
+      price_desc: (a, b) => b.price - a.price,
+      name: (a, b) => a.name.localeCompare(b.name, 'es', { sensitivity: 'base' }),
+    }[q.sort] || ((a, b) => b.featured - a.featured || b.id - a.id);
+    return list.sort(by);
+  }
+  if ((m = path.match(/^\/api\/products\/(\d+)$/))) {
+    const p = (await storeProducts()).find(x => x.id === Number(m[1]));
+    if (!p) fail('Producto no encontrado', 404);
+    return asRow(p);
+  }
+  if (path === '/api/categories') {
+    const c = {}; (await storeProducts()).forEach(p => { c[p.category] = (c[p.category] || 0) + 1; });
+    return Object.entries(c).map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+  }
+
+  // Sesión
+  if (path === '/api/login') {
+    const { error } = await sb.auth.signInWithPassword({ email: str(body.username).toLowerCase(), password: body.password || '' });
+    if (error) fail(/invalid/i.test(error.message) ? 'Correo o contraseña incorrectos' : error.message, 401);
+    const ok = await sb.rpc('admin_stats').then(r => !r.error);
+    if (!ok) { await sb.auth.signOut(); fail('Este usuario no tiene permiso de administrador', 401); }
+    return { ok: true };
+  }
+  if (path === '/api/logout') { await sb.auth.signOut(); return { ok: true }; }
+  if (path === '/api/me') {
+    const { data } = await sb.auth.getSession();
+    if (!data.session) fail('Sin sesión', 401);
+    return { user: data.session.user.email };
+  }
+
+  // Admin: productos
+  if (path === '/api/admin/products' && method === 'GET') return (await table(sb.from('products').select('*').order('id', { ascending: false }))).map(asRow);
+  if (path === '/api/admin/products' && method === 'POST') {
+    const row = productRow(body); if (!row.name) fail('El nombre es obligatorio');
+    return asRow(await table(sb.from('products').insert(row).select().single()));
+  }
+  if ((m = path.match(/^\/api\/admin\/products\/(\d+)\/stock$/))) return asRow(await rpc('adjust_stock', { p_id: Number(m[1]), p_delta: int(body.delta) }));
+  if ((m = path.match(/^\/api\/admin\/products\/(\d+)$/))) {
+    const id = Number(m[1]);
+    if (method === 'DELETE') { await table(sb.from('products').delete().eq('id', id)); return { ok: true }; }
+    const row = productRow(body); if (!row.name) fail('El nombre es obligatorio');
+    return asRow(await table(sb.from('products').update(row).eq('id', id).select().single()));
+  }
+  if (path === '/api/admin/upload') {
+    const mm = /^data:image\/(png|jpe?g|webp|gif);base64,(.+)$/.exec(body.dataUrl || '');
+    if (!mm) fail('Imagen no válida (usa JPG, PNG o WEBP)');
+    const bin = Uint8Array.from(atob(mm[2]), c => c.charCodeAt(0));
+    if (bin.length > 8 * 1024 * 1024) fail('La imagen supera 8 MB');
+    const ext = mm[1] === 'jpeg' ? 'jpg' : mm[1];
+    const name = `${Date.now()}-${Math.random().toString(16).slice(2, 10)}.${ext}`;
+    const { error } = await sb.storage.from('uploads').upload(name, bin, { contentType: `image/${mm[1]}`, cacheControl: '2592000' });
+    if (error) fail(error.message);
+    return { url: sb.storage.from('uploads').getPublicUrl(name).data.publicUrl };
+  }
+
+  // Admin: ventas
+  if (path === '/api/admin/sales' && method === 'POST') return rpc('create_sale', { p: body });
+  if (path === '/api/admin/sales' && method === 'GET') return rpc('list_sales', { p_from: q.from || null, p_to: q.to || null, p_method: q.method || null, p_q: q.q || null });
+  if ((m = path.match(/^\/api\/admin\/sales\/(\d+)$/)) && method === 'DELETE') return rpc('delete_sale', { p_id: Number(m[1]), p_restock: q.restock !== '0' }).then(() => ({ ok: true }));
+  if (path === '/api/admin/stats') return rpc('admin_stats');
+
+  fail('Ruta no encontrada: ' + path, 404);
 }
 
 // Iconos (trazo 1.7, estilo lineal)
@@ -134,4 +232,4 @@ export function resizeImage(file, max = 1400, quality = .86) {
   });
 }
 
-export const PLACEHOLDER = '/img/placeholder.svg';
+export const PLACEHOLDER = 'img/placeholder.svg';

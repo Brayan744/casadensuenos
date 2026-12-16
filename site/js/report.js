@@ -46,7 +46,7 @@ export async function buildReport(data) {
     document.fonts.load('600 64px "Cormorant Garamond"'), document.fonts.load('700 64px "Cormorant Garamond"'),
     document.fonts.load('400 30px Poppins'), document.fonts.load('500 30px Poppins'), document.fonts.load('600 30px Poppins'),
   ]).catch(() => {});
-  const logo = await loadImage('/img/logo-wide.png');
+  const logo = await loadImage('img/logo-wide.png');
 
   const sales = [...data.sales].sort((a, b) => a.created_at.localeCompare(b.created_at));
   const total = sales.reduce((s, v) => s + v.total, 0);

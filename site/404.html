@@ -1,0 +1,12 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>CasaDensueños</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Enlaces viejos o productos nuevos: /p/123 → tienda con el producto abierto
+(function () {
+  var path = location.pathname, m = path.match(/^(.*?\/)p\/(\d+)\/?$/);
+  if (m) { location.replace(m[1] + '?p=' + m[2]); return; }
+  var a = path.match(/^(.*?\/)admin\/.*$/);
+  if (a) { location.replace(a[1] + 'admin' + location.hash); return; }
+  var base = path.replace(/[^/]*\/?$/, '');
+  location.replace(base || '/');
+})();
+</script></head><body style="font-family:sans-serif;background:#f8f3e8;color:#2a231c;text-align:center;padding:60px 20px">Cargando…</body></html>

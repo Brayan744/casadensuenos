@@ -6,9 +6,9 @@
   <title>Administración · CasaDensueños</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2a231c">
-  <link rel="icon" href="/img/favicon.png">
-  <link rel="manifest" href="/admin.webmanifest">
-  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <link rel="icon" href="img/favicon.png">
+  <link rel="manifest" href="admin.webmanifest">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=16">
-  <link rel="stylesheet" href="/css/admin.css?v=16">
+  <link rel="stylesheet" href="css/base.css?v=17">
+  <link rel="stylesheet" href="css/admin.css?v=17">
 </head>
 <body class="admin">
 
@@ -25,29 +25,29 @@
   <section class="login hidden" id="login">
     <div class="login-art">
       <div class="login-art-in">
-        <img src="/img/logo-wide-light.png" alt="CasaDensueños" class="login-wide">
+        <img src="img/logo-wide-light.png" alt="CasaDensueños" class="login-wide">
         <p>Panel de administración · inventario y ventas</p>
       </div>
     </div>
     <form class="login-card" id="loginForm" autocomplete="on">
-      <img src="/img/logo-wide.png" alt="" class="login-logo">
+      <img src="img/logo-wide.png" alt="" class="login-logo">
       <h1 class="serif">Bienvenida de nuevo</h1>
       <p class="muted">Ingresa para administrar tu tienda.</p>
-      <div class="field"><label class="label" for="lu">Usuario</label>
-        <div class="input-icon"><span data-icon="user"></span><input class="input" id="lu" name="username" autocomplete="username" value="admin" required></div></div>
+      <div class="field"><label class="label" for="lu">Correo</label>
+        <div class="input-icon"><span data-icon="user"></span><input class="input" id="lu" name="email" type="email" inputmode="email" autocomplete="username" placeholder="tu@correo.com" required></div></div>
       <div class="field"><label class="label" for="lp">Contraseña</label>
         <div class="input-icon"><span data-icon="lock"></span><input class="input" id="lp" name="password" type="password" autocomplete="current-password" required></div></div>
       <p class="login-err hidden" id="loginErr"></p>
       <button class="btn btn-gold btn-lg" style="width:100%" type="submit">Entrar al panel</button>
-      <a href="/" class="back-store"><span data-icon="store"></span>Volver a la tienda</a>
+      <a href="./" class="back-store"><span data-icon="store"></span>Volver a la tienda</a>
     </form>
   </section>
 
   <!-- App -->
   <div class="app hidden" id="app">
     <aside class="side">
-      <a class="side-brand" href="/" target="_blank" title="Ver tienda">
-        <img src="/img/logo-wide-light.png" alt="CasaDensueños">
+      <a class="side-brand" href="./" target="_blank" title="Ver tienda">
+        <img src="img/logo-wide-light.png" alt="CasaDensueños">
         <small>Panel de administración</small>
       </a>
       <nav class="side-nav" id="nav">
@@ -57,14 +57,14 @@
         <a href="#ventas" data-view="ventas"><span data-icon="receipt"></span><span>Ventas</span></a>
       </nav>
       <div class="side-foot">
-        <a class="side-link" href="/" target="_blank"><span data-icon="store"></span>Ver tienda</a>
+        <a class="side-link" href="./" target="_blank"><span data-icon="store"></span>Ver tienda</a>
         <button class="side-link" id="logout"><span data-icon="logout"></span>Cerrar sesión</button>
       </div>
     </aside>
 
     <main class="main">
       <div class="install-banner hidden" id="installBanner">
-        <img src="/img/icon-192.png" alt="">
+        <img src="img/icon-192.png" alt="">
         <div class="ib-text"><strong>Instala el panel en tu celular</strong><span id="installText">Ábrelo como una app, sin volver a escribir la clave.</span></div>
         <button class="btn btn-gold btn-sm" id="installBtn">Instalar</button>
         <button class="ib-close" id="installClose" aria-label="Cerrar"><span data-icon="x"></span></button>
@@ -305,6 +305,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=16"></script>
+  <script type="module" src="js/admin.js?v=17"></script>
 </body>
 </html>

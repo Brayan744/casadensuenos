@@ -1,4 +1,4 @@
-import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=15';
+import { api, money, esc, $, $$, debounce, icon, openModal, waLink, parseMoney, PLACEHOLDER } from './common.js?v=17';
 
 const state = { q: '', category: '', sort: 'featured', min: '', max: '', onlyAvail: false, onlyPrice: false };
 let products = [];
@@ -141,7 +141,7 @@ function openProduct(id) {
   const opts = pv.length ? pv : (p.sizes ? p.sizes.split(',').map(t => ({ label: t.trim(), price: 0 })).filter(o => o.label) : []);
   const isVar = pv.length > 0;
   let chosen = null;
-  const link = `${location.origin}/p/${p.id}`;
+  const link = new URL(`p/${p.id}/`, document.baseURI).href;
   const basePrice = () => {
     if (pv.length > 1) { const min = Math.min(...pv.map(v => v.price)), max = Math.max(...pv.map(v => v.price)); if (min !== max) return `<span class="price-from">Desde</span><span class="price">${money(min)}</span>`; }
     return priceHTML(p, true);
