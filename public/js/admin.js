@@ -1,6 +1,6 @@
-import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=12';
-import { buildReport } from './report.js?v=13';
-import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=12';
+import { api, money, num, esc, $, $$, debounce, icon, toast, openModal, closeModal, confirmDialog, resizeImage, parseMoney, PLACEHOLDER } from './common.js?v=16';
+import { buildReport } from './report.js?v=16';
+import { createDayNav, todayStr, addDays as addD, addMonths, weekStart, monthStart, monthEnd, parts, relativeDay, longDay, MONTH_NAMES, MONTH_SHORT } from './datepicker.js?v=16';
 
 const paintIcons = (root = document) => $$('[data-icon]', root).forEach(el => { if (!el.firstChild) el.innerHTML = icon(el.dataset.icon); });
 paintIcons();
@@ -95,24 +95,8 @@ async function loadStats() {
     kpi('Inventario', `${num(s.inventory.units)} und.`, `${s.inventory.products} productos · valor ${money(s.inventory.value)}`, 'box'),
   ].join('');
 
-  // Gráfico 30 días
-  const days = Array.from({ length: 30 }, (_, i) => addDays(today(), i - 29));
-  const map = Object.fromEntries(s.series.map(r => [r.day, r.total]));
-  const vals = days.map(d => map[d] || 0);
-  const max = Math.max(...vals, 1);
-  $('#seriesTotal').textContent = money(vals.reduce((a, b) => a + b, 0));
-  const W = 600, H = 220, pad = 22, bw = (W - pad) / 30;
-  const nice = max > 0 ? Math.ceil(max / 4 / 10000) * 10000 || Math.ceil(max / 4) : 1;
-  const top = nice * 4;
-  const short = v => v >= 1e6 ? (v / 1e6).toFixed(1).replace('.0', '') + 'M' : v >= 1e3 ? Math.round(v / 1e3) + 'k' : v;
-  let svg = `<svg viewBox="0 0 ${W} ${H + 24}" preserveAspectRatio="none">`;
-  for (let i = 0; i <= 4; i++) { const y = H - (H * i / 4); svg += `<line class="grid-line" x1="${pad}" x2="${W}" y1="${y}" y2="${y}"/><text x="0" y="${y + 3}">${short(nice * i)}</text>`; }
-  vals.forEach((v, i) => {
-    const h = Math.max(v ? 3 : 0, (v / top) * H); const x = pad + i * bw + 2;
-    svg += `<rect class="bar ${days[i] === today() ? 'today' : ''}" x="${x}" y="${H - h}" width="${bw - 4}" height="${h}" rx="4"><title>${fmtDay(days[i])}: ${money(v)}</title></rect>`;
-    if (i % 5 === 4 || i === 29) svg += `<text x="${x + (bw - 4) / 2}" y="${H + 16}" text-anchor="middle">${days[i].slice(8)}/${days[i].slice(5, 7)}</text>`;
-  });
-  $('#chart').innerHTML = svg + '</svg>';
+  lastSeries = s.series;
+  renderDayChart();
 
   const mt = s.byMethod.reduce((a, b) => a + b.total, 0) || 1;
   $('#methods').innerHTML = s.byMethod.length ? s.byMethod.map(m => `<div class="bar-row"><div class="top"><span class="method" style="--dot:${METHOD_COLORS[m.method] || 'var(--gold)'}">${esc(m.method)}</span><strong>${money(m.total)}</strong></div><div class="bar-track"><div class="bar-fill" style="width:${(m.total / mt * 100).toFixed(1)}%;background:${METHOD_COLORS[m.method] || ''}"></div></div></div>`).join('')
@@ -128,6 +112,68 @@ async function loadStats() {
   $('#recent').innerHTML = s.recent.length ? `<div class="mini-list">${s.recent.map(v => `<div class="mini-row"><div class="grow"><div class="t">${esc(v.customer || 'Cliente de mostrador')}</div><div class="s">${fmtDay(v.day)} · ${fmtTime(v.created_at)} · ${esc(v.payment_method)}</div></div><span class="v">${money(v.total)}</span></div>`).join('')}</div>`
     : `<p class="muted small">Aún no hay ventas registradas.</p>`;
 }
+
+// ── Gráfica de ventas por día ──
+let lastSeries = [];
+let chartDays = (() => { try { return Number(localStorage.getItem('cds_chart_days')) || 14; } catch { return 14; } })();
+const DOW_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DOW_LONG = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const MON_SHORT = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const shortMoney = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1).replace('.0', '').replace('.', ',') + 'M' : v >= 1e3 ? '$' + Math.round(v / 1e3) + 'k' : '$' + v;
+function renderDayChart() {
+  const n = chartDays, t = today();
+  $$('#chartRange button').forEach(b => b.classList.toggle('active', Number(b.dataset.d) === n));
+  const map = Object.fromEntries(lastSeries.map(r => [r.day, r]));
+  const days = Array.from({ length: n }, (_, i) => {
+    const d = addDays(t, i - (n - 1));
+    const dt = new Date(d + 'T12:00:00Z');
+    const r = map[d] || { total: 0, count: 0 };
+    return { d, dow: dt.getUTCDay(), day: dt.getUTCDate(), mon: dt.getUTCMonth(), total: r.total, count: r.count };
+  });
+  const total = days.reduce((a, x) => a + x.total, 0);
+  const withSales = days.filter(x => x.total > 0);
+  const avg = Math.round(total / n);
+  const best = withSales.reduce((b, x) => (!b || x.total > b.total ? x : b), null);
+  const max = Math.max(...days.map(x => x.total), 1);
+  $('#chartSum').innerHTML = `
+    <div><span>Total ${n} días</span><strong>${money(total)}</strong></div>
+    <div><span><i class="avg-key"></i>Promedio por día</span><strong>${money(avg)}</strong></div>
+    <div><span>Mejor día</span><strong>${best ? `${DOW_LONG[best.dow]} ${best.day} ${MON_SHORT[best.mon]}` : '—'}</strong>${best ? `<small>${money(best.total)}</small>` : ''}</div>
+    <div><span>Días con ventas</span><strong>${withSales.length} de ${n}</strong></div>`;
+  const dense = n > 14;
+  $('#chartDetail').textContent = 'Toca una barra para ver el detalle del día';
+  $('#chartDetail').classList.remove('active');
+  const avgPct = Math.min(100, avg / max * 100);
+  $('#chart').className = `dchart d${n}`;
+  $('#chart').innerHTML = `
+    <div class="dc-plot-bg"><div class="dc-avg" style="bottom:${avgPct}%" ${avg ? '' : 'hidden'}></div></div>
+    ${days.map((x, i) => {
+      const pct = x.total ? Math.max(3, x.total / max * 100) : 0;
+      const cls = ['dc-col', x.d === t ? 'today' : '', best && x.d === best.d ? 'best' : '', x.total ? '' : 'zero', x.dow === 1 ? 'week-start' : '', x.dow === 0 || x.dow === 6 ? 'weekend' : '', i < n * 0.2 ? 'tip-left' : i >= n * 0.75 ? 'tip-right' : ''].join(' ');
+      const showVal = x.total && (!dense || x.d === t || (best && x.d === best.d));
+      const tip = `${DOW_LONG[x.dow]} ${x.day} de ${MONTH_NAMES[x.mon]} · ${x.total ? money(x.total) + ' · ' + x.count + (x.count === 1 ? ' venta' : ' ventas') : 'sin ventas'}`;
+      return `<button type="button" class="${cls}" aria-label="${esc(tip)}" data-tip="${esc(tip)}">
+        <span class="dc-plot">${showVal ? `<span class="dc-val">${n === 7 ? money(x.total) : shortMoney(x.total)}</span>` : ''}<span class="dc-bar" style="height:${pct}%"></span></span>
+        <span class="dc-dow">${x.d === t ? 'Hoy' : dense ? DOW_SHORT[x.dow][0] : DOW_SHORT[x.dow]}</span>
+        <span class="dc-date">${x.day}${dense ? '' : ' ' + MON_SHORT[x.mon]}</span>
+      </button>`;
+    }).join('')}`;
+}
+$('#chartRange').addEventListener('click', e => {
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  chartDays = Number(b.dataset.d);
+  try { localStorage.setItem('cds_chart_days', String(chartDays)); } catch { /* */ }
+  renderDayChart();
+});
+// Al tocar un día (sobre todo en celular) se muestra su detalle en la franja de arriba
+$('#chart').addEventListener('click', e => {
+  const c = e.target.closest('.dc-col'); if (!c) return;
+  const on = !c.classList.contains('tip-on');
+  $$('#chart .dc-col.tip-on').forEach(x => x.classList.remove('tip-on'));
+  c.classList.toggle('tip-on', on);
+  $('#chartDetail').textContent = on ? c.dataset.tip : 'Toca una barra para ver el detalle del día';
+  $('#chartDetail').classList.toggle('active', on);
+});
 
 // ───────────────── Inventario ─────────────────
 let invView = 'cards';

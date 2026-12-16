@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/base.css?v=12">
-  <link rel="stylesheet" href="/css/admin.css?v=14">
+  <link rel="stylesheet" href="/css/base.css?v=16">
+  <link rel="stylesheet" href="/css/admin.css?v=16">
 </head>
 <body class="admin">
 
@@ -81,8 +81,13 @@
         <div class="kpis" id="kpis"></div>
         <div class="dash-grid">
           <div class="card panel span-2">
-            <div class="panel-head"><h3>Ventas de los últimos 30 días</h3><span class="muted" id="seriesTotal"></span></div>
-            <div class="chart" id="chart"></div>
+            <div class="panel-head chart-head">
+              <h3>Ventas por día</h3>
+              <div class="seg" id="chartRange"><button data-d="7">7 días</button><button data-d="14" class="active">14 días</button><button data-d="30">30 días</button></div>
+            </div>
+            <div class="chart-sum" id="chartSum"></div>
+            <p class="chart-detail" id="chartDetail">Toca una barra para ver el detalle del día</p>
+            <div class="dchart" id="chart"></div>
           </div>
           <div class="card panel">
             <div class="panel-head"><h3>Métodos de pago <small class="muted">(este mes)</small></h3></div>
@@ -300,6 +305,6 @@
     </div>
   </div>
 
-  <script type="module" src="/js/admin.js?v=14"></script>
+  <script type="module" src="/js/admin.js?v=16"></script>
 </body>
 </html>
